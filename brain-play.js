@@ -59,7 +59,7 @@ function yearSlots(){
   var slots = new Array(365);
   var used = {};
   for(var i=0;i<practices.length;i++){
-    var at = practices.length<2 ? 0 : Math.round(i * 364 / (practices.length-1));
+    var at = practices.length<2 ? 1 : 1 + Math.round(i * 363 / (practices.length - 1));
     while(used[at] && at<365) at++;
     if(at>364){
       at = 0;
@@ -92,9 +92,11 @@ function brainBuild(day){
     return {kind:kind, seq:seq, trial:0, hits:0, phase:'look'};
   }
   if(kind==='grid'){
-    var n = week>=40 ? 5 : week>=18 ? 4 : 3;
-    var cells = brainShuffle(rng, [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]).slice(0,n);
-    return {kind:kind, cells:cells, picks:[], phase:'look', hits:0};
+    var counts = week>=30 ? [7,8,8,9,9] : (week>=12 ? [7,7,8,8,9] : [6,7,7,8,8]);
+    var pool = [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15];
+    var rounds = [];
+    for(var r=0;r<counts.length;r++) rounds.push(brainShuffle(rng, pool).slice(0, counts[r]));
+    return {kind:kind, rounds:rounds, round:0, cells:rounds[0], picks:[], phase:'look', miss:false, token:0};
   }
   if(kind==='scan'){
     var target = BRAIN_LETTERS.charAt(Math.floor(rng()*BRAIN_LETTERS.length));
@@ -153,27 +155,22 @@ function brainEnsure(){
 
 function brainCardHtml(){
   var day = brainDay();
-  if(day>=365){
-    return '<div class="card skill-card"><div class="skill-top"><span class="skill-pill">Today</span><span class="skill-count">365 of 365</span></div><p class="skill-ask">You have finished a year of these. They do not start over unless you want them to.</p></div>';
-  }
+  if(day>=365) return '';
+  if(state.brainDone===todayStr()) return '';
   var slot = yearSlot(day);
-  var head = '<div class="skill-top"><span class="skill-pill">Today</span><span class="skill-count">Day '+(day+1)+' of 365</span></div>';
-  if(state.brainDone===todayStr()){
-    var wrote = state.yearNote && state.yearNote.date===todayStr() && state.yearNote.text ? '<p style="margin:0">'+escapeHtml(state.yearNote.text)+'</p>' : '';
-    var name = slot.type==='play' ? brainKind(day).name : '';
-    return '<div class="card skill-card">'+head+'<p class="skill-ask">Done for today. The next one is tomorrow.</p>'+(name?'<p class="skill-note">'+escapeHtml(name)+'</p>':'')+wrote+'</div>';
-  }
+  var head = '';
   if(slot.type==='do'){
     var text = slot.text;
     var wants = /\btype\b|box below/i.test(text);
     var saved = state.yearNote && state.yearNote.date===todayStr() ? state.yearNote.text : '';
-    var box = wants ? '<label for="yearLine" style="display:block;font-weight:750;margin:0 0 6px">Type it in this box</label><textarea id="yearLine" rows="3" placeholder="Type it here" style="width:100%;box-sizing:border-box;margin-bottom:8px">'+escapeHtml(saved)+'</textarea>' : '';
+    var box = wants ? '<button type="button" class="btn" data-dose="open-box">Type it</button>' : '';
     return '<div class="card skill-card">'+head+'<p class="skill-ask">'+escapeHtml(text)+'</p>'+box+'<div class="desk-actions"><button type="button" class="btn" data-dose="brain" data-val="done">Done</button></div></div>';
   }
   var meta = brainKind(day);
   var play = brainEnsure();
   if(!play){
-    return '<div class="card skill-card">'+head+'<p class="skill-ask">'+escapeHtml(meta.name)+'</p><p class="skill-note">About one minute. It is not a grade.</p><div class="desk-actions"><button type="button" class="btn" data-dose="brain" data-val="start">Start</button></div></div>';
+    var note = meta.id==='grid' ? '<p class="skill-note">Five rounds. The tiles hide on their own.</p>' : '';
+    return '<div class="card skill-card">'+head+'<p class="skill-ask">'+escapeHtml(meta.name)+'</p>'+note+'<div class="desk-actions"><button type="button" class="btn" data-dose="brain" data-val="start">Start</button></div></div>';
   }
   return '<div class="card skill-card">'+head+brainBody(play)+'</div>';
 }
@@ -181,8 +178,9 @@ function brainCardHtml(){
 function brainFace(item){
   return '<div class="brain-shape" style="color:'+BRAIN_COLORS[item.color]+'">'+BRAIN_SHAPES[item.shape]+'</div>';
 }
-function brainResult(line, got, total){
-  return '<p class="skill-ask">'+escapeHtml(line)+'</p><p class="skill-note">'+got+' of '+total+'. That is the whole minute.</p><div class="desk-actions"><button type="button" class="btn" data-dose="brain" data-val="done">Done</button></div>';
+function brainResult(ok){
+  var line = ok ? "Yay! That's right." : "Sorry. Better luck next time.";
+  return '<p class="skill-ask">'+line+'</p><div class="desk-actions"><button type="button" class="btn" data-dose="brain" data-val="done">Done</button></div>';
 }
 
 function brainBody(play){
@@ -196,7 +194,7 @@ function brainBody(play){
 }
 
 function brainSame(play){
-  if(play.phase==='result') return brainResult('Same means the same shape and the same colour.', play.hits, 8);
+  if(play.phase==='result') return brainResult(play.hits>=play.seq.length-1);
   var item = play.seq[play.trial];
   if(play.phase==='look' || play.trial===0 && play.phase==='look'){
     return '<p class="skill-ask">Look at this shape. You will say if the next one matches it.</p>'+brainFace(item)+'<div class="desk-actions"><button type="button" class="btn" data-dose="brain" data-val="next">I have looked</button></div>';
@@ -206,21 +204,22 @@ function brainSame(play){
 }
 
 function brainGrid(play){
-  if(play.phase==='result') return brainResult('The tiles that were lit are marked.', play.hits, play.cells.length);
+  if(play.phase==='result') return brainResult(!play.miss);
   var cells = '';
   for(var i=0;i<16;i++){
     var on = play.phase==='look' && play.cells.indexOf(i)>=0;
     var picked = play.picks.indexOf(i)>=0;
     cells += '<button type="button" class="brain-cell'+(on||picked?' on':'')+'" data-dose="brain" data-val="cell" data-i="'+i+'" aria-label="Tile '+(i+1)+'"'+(play.phase==='look'?' disabled':'')+'></button>';
   }
-  if(play.phase==='look'){
-    return '<p class="skill-ask">Remember these '+play.cells.length+' tiles.</p><div class="brain-grid" style="grid-template-columns:repeat(4,1fr)">'+cells+'</div><div class="desk-actions"><button type="button" class="btn" data-dose="brain" data-val="hide">Hide them</button></div>';
-  }
-  return '<p class="skill-ask">Tap the '+play.cells.length+' tiles that were lit.</p><div class="brain-grid" style="grid-template-columns:repeat(4,1fr)">'+cells+'</div><div class="desk-actions"><button type="button" class="btn" data-dose="brain" data-val="check">Check</button></div>';
+  var round = (play.round||0)+1;
+  var total = (play.rounds||[1]).length;
+  var board = '<div class="brain-grid" style="grid-template-columns:repeat(4,1fr)">'+cells+'</div>';
+  if(play.phase==='look') return '<p class="skill-ask">Look. Round '+round+' of '+total+'.</p>'+board;
+  return '<p class="skill-ask">Tap the tiles that were lit.</p>'+board+'<div class="desk-actions"><button type="button" class="btn" data-dose="brain" data-val="check">Check</button></div>';
 }
 
 function brainScan(play){
-  if(play.phase==='result') return brainResult('You found the letters in reading order, left to right, top to bottom.', play.hits, play.order.length);
+  if(play.phase==='result') return brainResult(play.hits>=play.order.length);
   var next = play.order[play.found.length];
   var cells = '';
   for(var i=0;i<play.grid.length;i++){
@@ -232,7 +231,7 @@ function brainScan(play){
 }
 
 function brainPairs(play){
-  if(play.phase==='result') return brainResult('All three pairs are open.', 3, 3);
+  if(play.phase==='result') return brainResult(true);
   var cells = '';
   for(var i=0;i<play.deck.length;i++){
     var open = play.known.indexOf(i)>=0 || play.up.indexOf(i)>=0;
@@ -242,7 +241,7 @@ function brainPairs(play){
 }
 
 function brainOrder(play){
-  if(play.phase==='result') return brainResult('The order was '+play.seq.map(function(n){ return n+1; }).join(', then ')+'.', play.hits, 1);
+  if(play.phase==='result') return brainResult(play.hits===1);
   var cells = '';
   for(var i=0;i<4;i++){
     var mark = '';
@@ -262,7 +261,7 @@ function brainOrder(play){
 }
 
 function brainWord(play){
-  if(play.phase==='result') return brainResult('You picked the word that was just on the screen.', play.hits, play.rounds.length);
+  if(play.phase==='result') return brainResult(play.hits>=play.rounds.length);
   var round = play.rounds[play.trial];
   if(play.phase==='look'){
     return '<p class="skill-ask">Read this word. It will go away.</p><p class="brain-shape" style="font-size:2rem">'+escapeHtml(round.word)+'</p><div class="desk-actions"><button type="button" class="btn" data-dose="brain" data-val="hide">Hide it</button></div>';
@@ -274,7 +273,7 @@ function brainWord(play){
 }
 
 function brainRule(play){
-  if(play.phase==='result') return brainResult('The question at the top is the one that counts.', play.hits, play.trials.length);
+  if(play.phase==='result') return brainResult(play.hits>=play.trials.length);
   var t = play.trials[play.trial];
   var ask = t.rule==='circle' ? 'Is it a circle?' : 'Is it blue?';
   var bg = t.color==='blue' ? '#2C5F8A' : '#8C3A2F';
@@ -287,7 +286,8 @@ function brainAct(btn){
   var day = brainDay();
   if(val==='done'){
     var line = document.getElementById('yearLine');
-    if(line) state.yearNote = {date:todayStr(), text:String(line.value||'').trim()};
+    var wrote = line ? String(line.value||'').trim() : ((state.skillDraft && state.skillDraft.date===todayStr() && state.skillDraft.text) || '');
+    if(wrote) state.yearNote = {date:todayStr(), text:wrote};
     state.brainDone = todayStr();
     state.brainPlay = null;
     persistRender();
@@ -298,6 +298,7 @@ function brainAct(btn){
     play.date = todayStr();
     play.day = day;
     state.brainPlay = play;
+    if(play.kind==='grid') brainHold(play);
     persistRender();
     return;
   }
@@ -330,9 +331,22 @@ function brainActSame(play, val){
   if(play.trial>=play.seq.length) play.phase='result';
 }
 
+function brainHold(play){
+  if(!play || play.kind!=='grid') return;
+  var token = (play.token||0)+1;
+  play.token = token;
+  var ms = 1600 + play.cells.length*280;
+  setTimeout(function(){
+    var cur = state.brainPlay;
+    if(!cur || cur!==play || cur.token!==token || cur.phase!=='look') return;
+    cur.phase = 'ask';
+    cur.picks = [];
+    try{ persistRender(); }catch(e){}
+  }, ms);
+}
 function brainActGrid(play, val, btn){
-  if(val==='hide'){ play.phase='answer'; play.picks=[]; return; }
-  if(play.phase!=='answer') return;
+  if(play.phase==='look') return;
+  if(play.phase!=='ask') return;
   if(val==='cell'){
     var i = Number(btn.getAttribute('data-i'));
     var at = play.picks.indexOf(i);
@@ -340,10 +354,20 @@ function brainActGrid(play, val, btn){
     else if(play.picks.length<play.cells.length) play.picks.push(i);
     return;
   }
-  if(val==='check'){
-    play.hits = play.picks.filter(function(i){ return play.cells.indexOf(i)>=0; }).length;
-    play.phase='result';
+  if(val!=='check') return;
+  var need = play.cells.slice().sort(function(a,b){ return a-b; }).join(',');
+  var got = play.picks.slice().sort(function(a,b){ return a-b; }).join(',');
+  if(need!==got) play.miss = true;
+  var next = (play.round||0)+1;
+  if(!play.rounds || next>=play.rounds.length){
+    play.phase = 'result';
+    return;
   }
+  play.round = next;
+  play.cells = play.rounds[next];
+  play.picks = [];
+  play.phase = 'look';
+  brainHold(play);
 }
 
 function brainActScan(play, btn){

@@ -7,7 +7,7 @@
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#1E2422">
 <meta name="snapback-build" content="407">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://www.gstatic.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://www.gstatic.com https://cdn.jsdelivr.net https://huggingface.co https://cdn-lfs.huggingface.co https://*.googleapis.com https://*.firebaseio.com https://*.cloudfunctions.net wss://*.firebaseio.com; frame-src https://www.youtube.com https://www.youtube-nocookie.com https://open.spotify.com https://w.soundcloud.com https://accounts.google.com https://apis.google.com https://*.firebaseapp.com; media-src 'self' blob: data:; worker-src 'self' blob: https://cdn.jsdelivr.net;">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://www.gstatic.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://www.gstatic.com https://cdn.jsdelivr.net https://huggingface.co https://cdn-lfs.huggingface.co https://cas-bridge.xethub.hf.co https://*.googleapis.com https://*.firebaseio.com https://*.cloudfunctions.net wss://*.firebaseio.com; frame-src https://www.youtube.com https://www.youtube-nocookie.com https://open.spotify.com https://w.soundcloud.com https://accounts.google.com https://apis.google.com https://*.firebaseapp.com; media-src 'self' blob: data:; worker-src 'self' blob: https://cdn.jsdelivr.net;">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="icon" type="image/png" sizes="48x48" href="icons/favicon-48.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -106,7 +106,7 @@ h1{font-size:1.6rem}
 .grid4{display:grid;grid-template-columns:1fr 1fr;gap:13px}
 @media(max-width:820px){.grid2,.grid3,.grid4{grid-template-columns:1fr}}
 
-label{font-size:.77rem;color:var(--muted);font-weight:600;display:block;margin-bottom:4px}
+label{font-size:.95rem;color:var(--muted);font-weight:600;display:block;margin-bottom:4px}
 input,select,textarea{width:100%;padding:9px 11px;border-radius:10px;border:1px solid var(--line);background:var(--input-bg);font:inherit;font-size:.9rem;color:var(--ink)}
 input::placeholder,textarea::placeholder{color:#8A938E;opacity:1}
 input[type="checkbox"],input[type="radio"]{width:auto;padding:0;margin:0 8px 0 0;vertical-align:middle;flex:0 0 auto}
@@ -127,15 +127,19 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--pine);outline-of
 .mind-core{background:var(--pine);color:#fff;border-radius:999px;padding:8px 14px;font-weight:700;font-size:.88rem;text-align:center;max-width:100%}
 .mind-row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 .mind-branch{flex:0 1 150px;background:var(--grey-soft);border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:.8rem;line-height:1.35;color:var(--ink)}
-body.desk-on .main{padding-bottom:120px}
+body.desk-on .main{padding-bottom:120px;background:var(--bg)}
 .desk-bar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;gap:8px;align-items:center;padding:10px 14px calc(12px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line)}
 .desk-bar input{border-radius:999px;padding:12px 16px}
 .desk-clip{width:46px;height:46px;min-width:46px;border-radius:50%;padding:0;display:flex;align-items:center;justify-content:center}
 .desk-clip svg{width:20px;height:20px;display:block}
 .saywrap{display:flex;justify-content:flex-end;margin-bottom:8px}
 .say{background:var(--pine);color:#fff;border-radius:16px 16px 4px 16px;padding:8px 12px;max-width:92%}
-.nextup{border:1px solid var(--pine);background:var(--pine-soft);border-radius:14px;padding:12px 14px;margin-bottom:14px}
-.desk-kicker{font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.nextup{border:1px solid #8FB8A8;background:var(--pine-soft);border-radius:16px;padding:14px 16px;margin-bottom:14px}
+.desk-kicker{font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;color:var(--pine);font-weight:700}
+.desk-fold{display:flex;align-items:center;gap:8px;width:100%;min-height:48px;margin-top:12px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;color:var(--ink);font:inherit;font-size:1.02rem;font-weight:750;text-align:left;cursor:pointer;box-shadow:0 6px 16px rgba(30,36,34,.05)}
+#deskTodayBtn{background:var(--pine-soft);border-color:#b7d2c6}
+#sneakTomBtn{background:var(--amber-soft);border-color:#e4c89a}
+.desk-fold .mark{font-size:1.1rem;line-height:1}
 .desk-row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:.95rem}
 .desk-row.past{color:#8A8478}
 .desk-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
@@ -288,7 +292,7 @@ textarea.assist-box::placeholder{color:#8A938E;font-size:13px;font-weight:400;op
 .calnav .spacer{flex:1}
 .monthgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
 .dowhead{font-size:.85rem;text-transform:uppercase;color:var(--muted);text-align:center;font-weight:700;padding-bottom:3px}
-.daycell{border:1px solid var(--line);border-radius:10px;min-height:74px;padding:5px 6px;background:#FDFCFA;cursor:pointer;font-size:.74rem}
+.daycell{border:1px solid var(--line);border-radius:10px;min-height:74px;padding:5px 6px;background:#FDFCFA;cursor:pointer;font-size:1rem}
 .daycell.otherMonth{opacity:.38}
 .daycell.today{border-color:var(--pine);border-width:2px}
 .daycell.selected{background:var(--pine-soft)}
@@ -298,7 +302,7 @@ textarea.assist-box::placeholder{color:#8A938E;font-size:13px;font-weight:400;op
 .weekcol{border:1px solid var(--line);border-radius:12px;padding:8px;background:#FDFCFA;min-height:220px}
 .weekcol.today{border-color:var(--pine);border-width:2px}
 .weekcol h5{font-size:.76rem;margin:0 0 6px;text-align:center}
-.wk-item{border-radius:8px;padding:5px 7px;font-size:.72rem;margin-bottom:5px;border-left:3px solid transparent}
+.wk-item{border-radius:8px;padding:5px 7px;font-size:.95rem;margin-bottom:5px;border-left:3px solid transparent}
 .legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px;font-size:.76rem;color:var(--muted)}
 .legend span{display:inline-flex;align-items:center;gap:5px}
 .agenda{margin-top:16px}
@@ -425,7 +429,12 @@ details.setgroup .setgroup-body{margin-top:12px}
   94%{ transform:translate(-24vw, 4vh) rotate(-6deg); }
   100%{ transform:translate(0,0) rotate(0deg); }
 }
-@media (prefers-reduced-motion: reduce){ .fab-task.fab-run{ animation:none; } }
+body.typing .mobile-topbar, body.typing .desk-bar, body:has(#modalRoot .overlay) .mobile-topbar, body:has(#modalRoot .overlay) .desk-bar{visibility:hidden}
+.type-pop{align-items:flex-start !important; padding-top:16px !important;}
+.type-pop .quotecard{max-height:calc(100dvh - 32px); overflow:auto}
+@media (prefers-reduced-motion: reduce){
+  *, *::before, *::after{ animation:none !important; transition:none !important; }
+}
 @media (min-width:821px){ .fab-task{ bottom:18px; right:18px; } }
 body.desk-on .fab-task{ display:none !important; }
 .task-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
@@ -436,12 +445,11 @@ body.desk-on .fab-task{ display:none !important; }
 .qmini{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:7px 10px;margin-bottom:6px;font-size:.85rem}
 
 /* Quote modal */
-.overlay{position:fixed;inset:0;background:rgba(20,24,22,.5);display:flex;align-items:center;justify-content:center;z-index:50;padding:20px}
-.overlay{position:fixed;inset:0;background:rgba(30,36,34,.72);display:flex;align-items:center;justify-content:center;z-index:200;padding:20px;backdrop-filter:blur(6px)}
-.quotecard{background:var(--panel);border-radius:20px;padding:32px 28px;max-width:440px;width:100%;box-shadow:0 24px 60px rgba(0,0,0,.3);text-align:center}
+.overlay{position:fixed;inset:0;background:rgba(30,36,34,.35);display:flex;align-items:center;justify-content:center;z-index:200;padding:20px}
+.quotecard{background:#FFFCF7;border-radius:20px;padding:32px 28px;max-width:440px;width:100%;box-shadow:0 18px 40px rgba(47,111,94,.18);text-align:center;border-top:6px solid var(--pine)}
 .quotecard .qtext{font-size:1.25rem;font-weight:600;font-family:'Space Grotesk',sans-serif;line-height:1.45;color:var(--ink)}
 .quotecard .qactions{margin-top:22px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-.quotecard .qeyebrow{font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:12px;font-weight:700}
+.quotecard .qeyebrow{font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;color:var(--pine);margin-bottom:12px;font-weight:700}
 
 @media(max-width:820px){
   .app{flex-direction:column}
@@ -485,7 +493,8 @@ body.desk-on .fab-task{ display:none !important; }
   /* Keep action buttons visible above phone chrome / home indicator */
   #addTaskBtn,.qactionsctions,.taskactions button{margin-bottom:4px}
   input[type=date],input[type=time]{min-height:44px;padding:10px 12px}
-  .overlay{padding:12px;padding-bottom:calc(16px + env(safe-area-inset-bottom, 0px));align-items:flex-end}
+  .overlay{padding:12px;align-items:center}
+  #practiceOverlay,#typePop,.type-pop{align-items:center !important; background:rgba(20,24,22,.72)}
   .quotecard{max-height:88vh;overflow-y:auto;margin-bottom:env(safe-area-inset-bottom, 0px)}
   .strategy-box input{margin-bottom:6px}
 }
@@ -1656,7 +1665,7 @@ function captureNudgeDraft(){
     repeating: !!(whenEl && whenEl.value==='repeat'),
     days: days,
     sound: snd&&snd.value||'chime',
-    math: !mathEl || !!mathEl.checked,
+    math: !!(mathEl && mathEl.checked),
     alert: alertEl&&alertEl.value==='silent'?'silent':'regular'
   };
 }
@@ -1670,7 +1679,7 @@ function startNudgePreview(){
     try{ playAlarmRamp(12, true); }catch(e){}
   }
   if(prev) state.wakeAlarm=prev;
-  const q=draft.math===false?null:makeGrade8Math();
+  const q=draft.math===true?makeGrade8Math():null;
   state.nudgePreview={silent:draft.alert==='silent', text:q?q.text:'', answer:q?q.answer:''};
   persistRender();
 }
@@ -1705,7 +1714,7 @@ function triggerWakeMath(reason, note){
   if(state.wakeAlarm.sound && state.settings) state.settings.alarmSound = state.wakeAlarm.sound;
   const wa=state.wakeAlarm;
   const silent=wa.alert==='silent';
-  const wantMath=wa.math!==false;
+  const wantMath=wa.math===true;
   if(wantMath){
     const q=makeGrade8Math();
     state.wakeMath={ text:q.text, answer:q.answer, reason:reason||'', note:note||'', dismissOnly:false };
@@ -4617,7 +4626,7 @@ function ensureNudges(){
       onceDate: wa.onceDate || '',
       days: Array.isArray(wa.days) ? wa.days.slice() : [],
       sound: wa.sound || (state.settings && state.settings.alarmSound) || 'chime',
-      math: wa.math!==false,
+      math: wa.math===true,
       alert: wa.alert || 'regular',
       snoozesMax: wa.snoozesMax || 2,
       snoozesLeft: wa.snoozesLeft || 2
@@ -4779,6 +4788,16 @@ function isCustomHabit(h){
 function exerciseOccursOn(r, dateStr){
   if(!r || !dateStr) return false;
   if(r.onceDate) return String(r.onceDate).slice(0,10)===String(dateStr);
+  if(Array.isArray(r.exdates) && r.exdates.indexOf(String(dateStr).slice(0,10))>=0) return false;
+  if(r.every!=null && Number(r.every)>1){
+    const from=String(r.from||todayStr()).slice(0,10);
+    if(String(dateStr)<from) return false;
+    if(r.to && String(dateStr)>String(r.to)) return false;
+    const a=new Date(from+'T12:00:00');
+    const b=new Date(String(dateStr).slice(0,10)+'T12:00:00');
+    const diff=Math.round((b-a)/86400000);
+    return diff>=0 && diff % Number(r.every)===0;
+  }
   const dow=mondayIndex(new Date(dateStr+'T12:00:00'));
   if(Number(r.day)!==dow) return false;
   if(r.from && String(dateStr)<String(r.from)) return false;
@@ -4799,6 +4818,19 @@ function nextExerciseDate(r){
   if(!r) return null;
   const today=todayStr();
   if(r.onceDate) return String(r.onceDate)>=today ? String(r.onceDate) : null;
+  if(r.every!=null && Number(r.every)>1){
+    const from=String(r.from||today).slice(0,10);
+    if(r.to && today>String(r.to)) return null;
+    if(from>=today) return from;
+    const a=new Date(from+'T12:00:00');
+    const b=new Date(today+'T12:00:00');
+    const diff=Math.round((b-a)/86400000);
+    const step=Number(r.every);
+    const add=diff%step===0 ? 0 : step-(diff%step);
+    const d=icsAddDays(today, add);
+    if(r.to && d>String(r.to)) return null;
+    return d;
+  }
   let d=nextDateForDow(r.day);
   if(r.from && d<String(r.from)){
     const fromDow=mondayIndex(new Date(String(r.from)+'T12:00:00'));
@@ -5829,12 +5861,10 @@ function seeOn(group, key){
   }catch(e){ return true; }
 }
 function visibleNav(){
-  return NAV.map(function(sec){
-    return { section:sec.section, items:sec.items.filter(function(n){
-      if(n.id==='today' || n.id==='settings') return true;
-      return seeOn('menu', n.id);
-    }) };
-  });
+  const rest=NAV[0].items.filter(function(n){ return n.id!=='today'; });
+  const more={id:'__more', label:state.navMore?'Less':'More', ico:'&#8942;'};
+  const home={id:'today', label:'Today', ico:'&#9737;'};
+  return [{section:'', items: state.navMore ? [home].concat(rest).concat([more]) : [home, more]}];
 }
 function seeRow(group, key, label){
   const on = seeOn(group, key);
@@ -5883,6 +5913,7 @@ function L(key){
 }
 
 function setView(v){
+  state.navMore=false;
   if(v==='tasks'){
     // Leaving challenge tools: show the real Tasks list, not Grab Bag / Backburner picker / etc.
     const special=['backburner-pick','must-frog-pick','spotlight','wall','one','jar','pool','spin','batch'];
@@ -5980,7 +6011,10 @@ function renderSidebar(){
         `<button class="navbtn ${state.view===n.id?'active':''}" data-nav="${n.id}"><span class="ico">${n.ico}</span>${n.id==='studytools'?L('studyTools'):n.label}</button>`
       ).join('')).join('') +
       `<div class="navfoot">Saved automatically</div>`;
-    el.querySelectorAll('[data-nav]').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.nav)));
+    el.querySelectorAll('[data-nav]').forEach(b=>b.addEventListener('click',()=>{
+      if(b.dataset.nav==='__more'){ state.navMore=!state.navMore; renderSidebar(); return; }
+      setView(b.dataset.nav);
+    }));
     document.getElementById('brandHomeBtn').addEventListener('click', ()=>setView('today'));
     mobileMenuOpen=false;
     const drawerRoot=document.getElementById('mobileDrawerRoot'); if(drawerRoot) drawerRoot.innerHTML='';
@@ -5999,7 +6033,10 @@ function renderMobileDrawer(){
       ).join('')).join('')}
       <div class="navfoot">Saved automatically</div>
     </div>`;
-  root.querySelectorAll('[data-nav]').forEach(b=>b.addEventListener('click',()=>{ mobileMenuOpen=false; setView(b.dataset.nav); }));
+  root.querySelectorAll('[data-nav]').forEach(b=>b.addEventListener('click',()=>{
+    if(b.dataset.nav==='__more'){ state.navMore=!state.navMore; renderMobileDrawer(); return; }
+    mobileMenuOpen=false; setView(b.dataset.nav);
+  }));
   document.getElementById('drawerBackdrop').addEventListener('click', ()=>{ mobileMenuOpen=false; renderMobileDrawer(); });
   document.getElementById('brandHomeBtnDrawer').addEventListener('click', ()=>{ mobileMenuOpen=false; setView('today'); });
 }
@@ -6338,7 +6375,7 @@ function saveWizardAppointments(list){
       const meet=p.eventTime||p.start||'';
       const ring=p.alarmTime||p.start||'09:00';
       const label=/\bat\s+\d{1,2}:\d{2}/i.test(p.title||'') ? p.title : spokenAlarmLabel(p.title, meet);
-      state.nudges.push({id:uid(), enabled:true, name:label, time:ring, eventTime:(meet && meet!==ring ? meet : ''), onceDate:date||todayStr(), days:[], sound:'chime', math:p.math!==false, alert:'regular', snoozesMax:2, snoozesLeft:2, created:Date.now()});
+      state.nudges.push({id:uid(), enabled:true, name:label, time:ring, eventTime:(meet && meet!==ring ? meet : ''), onceDate:date||todayStr(), days:[], sound:'chime', math:p.math===true, alert:'regular', snoozesMax:2, snoozesLeft:2, created:Date.now()});
       added.push(p);
       return;
     }
@@ -6349,7 +6386,7 @@ function saveWizardAppointments(list){
     added.push(item);
     if(p.alarmTime && p.start && p.alarmTime!==p.start){
       if(typeof ensureNudges==='function') ensureNudges();
-      state.nudges.push({id:uid(), enabled:true, name:spokenAlarmLabel(p.title, p.start), time:p.alarmTime, onceDate:date||todayStr(), days:[], sound:'chime', math:true, alert:'regular', snoozesMax:2, snoozesLeft:2, created:Date.now()});
+      state.nudges.push({id:uid(), enabled:true, name:spokenAlarmLabel(p.title, p.start), time:p.alarmTime, onceDate:date||todayStr(), days:[], sound:'chime', math:p.math===true, alert:'regular', snoozesMax:2, snoozesLeft:2, created:Date.now()});
     }
   });
   state.apptWizard=null;
@@ -6439,6 +6476,20 @@ function saveQuickTask(){
   persistRender();
   showAppMessage('Added', title);
 }
+function practicePopupHtml(){
+  if(state.skillBox){
+    const saved=(state.skillDraft && state.skillDraft.date===todayStr()) ? state.skillDraft.text : '';
+    return `<div class="overlay type-pop" id="typePop" role="dialog" aria-modal="true" aria-label="Type it"><div class="quotecard" style="max-width:440px;text-align:left"><label for="skillLine">Type it here</label><textarea id="skillLine" rows="4">${escapeHtml(saved)}</textarea><div class="desk-actions"><button type="button" class="btn" id="skillBoxSave">Keep</button><button type="button" class="btn ghost" id="skillBoxCancel">Cancel</button></div></div></div>`;
+  }
+  if(state.view!=='today') return '';
+  if(state.deskFlow && state.deskFlow.kind) return '';
+  let inner='';
+  const doseDone=state.dose && state.dose.date===todayStr() && state.dose.done;
+  if(!doseDone && typeof doseCardHtml==='function') inner=doseCardHtml()||'';
+  if(!inner && typeof brainCardHtml==='function' && state.brainDone!==todayStr()) inner=brainCardHtml()||'';
+  if(!inner) return '';
+  return `<div class="overlay" id="practiceOverlay" role="dialog" aria-modal="true" aria-label="Today's practice"><div class="quotecard" style="max-width:440px;text-align:left;max-height:86vh;overflow:auto">${inner}</div></div>`;
+}
 function renderModal(){
   setTimeout(function(){ try{ maybeFabRun(); }catch(e){} }, 0);
   const root=document.getElementById('modalRoot');
@@ -6458,7 +6509,7 @@ function renderModal(){
   state.calTwins=[];
   state.seriesAsk=null;
   if(state.deskFlow && state.view==='today'){
-    const deskHtml=deskFlowHtml();
+    const deskHtml=deskWithNav(deskFlowHtml());
     if(deskHtml){
       root.innerHTML=`<div class="overlay"><div class="quotecard" style="max-width:440px;text-align:left;max-height:86vh;overflow:auto">${deskHtml}</div></div>`;
       root.querySelectorAll('[data-desk]').forEach(function(btn){
@@ -7491,7 +7542,30 @@ function renderModal(){
     state.quoteIndex=Math.floor(Math.random()*allQuotes().length);
     try{ saveState(); }catch(e){}
   }
-  if(!state.quoteModalOpen){ root.innerHTML=''; return; }
+  if(!state.quoteModalOpen){
+    const practice=practicePopupHtml();
+    if(practice){
+      root.innerHTML=practice;
+      root.querySelectorAll('[data-dose]').forEach(function(btn){
+        btn.addEventListener('click', function(){ doseAct(btn); });
+      });
+      const save=document.getElementById('skillBoxSave');
+      const cancel=document.getElementById('skillBoxCancel');
+      if(save) save.addEventListener('click', function(){
+        const line=document.getElementById('skillLine');
+        const wrote=line?String(line.value||'').trim():'';
+        if(wrote) state.skillDraft={date:todayStr(), area:(state.struggle&&state.struggle.area)||'', text:wrote};
+        state.skillBox=false;
+        persistRender();
+      });
+      if(cancel) cancel.addEventListener('click', function(){ state.skillBox=false; persistRender(); });
+      const line=document.getElementById('skillLine');
+      if(line){ try{ line.focus({preventScroll:true}); }catch(e){ line.focus(); } }
+      return;
+    }
+    root.innerHTML='';
+    return;
+  }
   const q=allQuotes()[state.quoteIndex]||QUOTE_BANK[0];
   root.innerHTML=`<div class="overlay" id="quoteOverlay">
     <div class="quotecard">
@@ -9301,13 +9375,13 @@ function viewPlan(){
 }
 function viewTechniques(){
   const cards=[
-    {id:'eisenhower', label:'This or That (Eisenhower)', desc:'Add tasks into Do First / Schedule / Quick / Later', ico:'▦'},
-    {id:'bitesize', label:'Bite Size', desc:'Break a task into small bites (+ Ask AI for chapters)', ico:'🍽'},
-    {id:'timer', label:'Focus Pod', desc:'Timed focus sessions', ico:'⏱'},
-    {id:'rule135', label:'Focus Plate', desc:'1 big, 3 medium, 5 small for today', ico:'🍽'},
-    {id:'timeblocking', label:'Time Blocking', desc:'Block hours on a day', ico:'🗓'},
-    {id:'bodydouble', label:'Body Doubling', desc:'Work-with-structure ritual', ico:'👥'},
-    {id:'planAhead', label:'Plan this week', desc:'Short list for this week only', ico:'📆'}
+    {id:'eisenhower', label:'This or That', desc:'Urgent or important. One grid.', ico:'▦'},
+    {id:'bitesize', label:'Bite Size', desc:'Break one task into small steps.', ico:'🍽'},
+    {id:'timer', label:'Focus Pod', desc:'A timed block of work.', ico:'⏱'},
+    {id:'rule135', label:'Focus Plate', desc:'1 big, 3 medium, 5 small for today.', ico:'🍽'},
+    {id:'timeblocking', label:'Time Blocking', desc:'Put the work on the clock.', ico:'🗓'},
+    {id:'bodydouble', label:'Body Doubling', desc:'Work next to a simple structure.', ico:'👥'},
+    {id:'planAhead', label:'Plan this week', desc:'A short list for this week only.', ico:'📆'}
   ];
   return hubPage('Techniques', '', cards);
 }
@@ -9357,7 +9431,7 @@ const SB_TOOLS = {
   backburner: {title:'Backburner', desc:'Park “not now” tasks so they stop crowding today.', ico:'🔥', action:'backburner-help'},
   focusPod: {title:'Focus Pod', desc:'Short focus sprints with breaks — one block at a time.', ico:'🍅', nav:'timer'},
   bodyDouble: {title:'Body Doubling', desc:'A simple “work with structure” ritual when alone is hard.', ico:'👥', nav:'bodydouble'},
-  eisenhower: {title:'This or That grid', desc:'Tap Urgent / Important on each task so it jumps to the right box (Do first / Schedule / Later).', ico:'▦', nav:'eisenhower'},
+  eisenhower: {title:'This or That', desc:'Tap Urgent or Important on each task so it lands in the right box.', ico:'▦', nav:'eisenhower'},
   mustFrog: {title:'The hard one first', desc:'Mark the task you are avoiding. It sits first on Today. Do that one, then the rest feels easier.', ico:'🐸', action:'hard-first'},
   stillHere: {title:'Still here', desc:'Open tasks that are still waiting. Pick one, and SnapBack helps you start it.', ico:'⏳', action:'still-here'},
   journal: {title:'Jot it', desc:'Catch thoughts as notes. File, do, or drop them later.', ico:'📒', nav:'journal'},
@@ -11192,10 +11266,10 @@ function deskSave(){
   try{ saveState(); }catch(e){}
   try{ persistRender(); }catch(e){ try{ render(); }catch(e2){} }
 }
-function deskPushNudge(name, time, date){
+function deskPushNudge(name, time, date, math){
   try{ ensureNudges(); }catch(e){}
   if(!Array.isArray(state.nudges)) state.nudges=[];
-  state.nudges.push({id:uid(), enabled:true, name:name, time:time, onceDate:date, days:[], sound:'chime', math:false, alert:'regular', snoozesMax:2, snoozesLeft:2, created:Date.now()});
+  state.nudges.push({id:uid(), enabled:true, name:name, time:time, onceDate:date, days:[], sound:'chime', math:math===true, alert:'regular', snoozesMax:2, snoozesLeft:2, created:Date.now()});
   try{ scheduleWakeAlarms(); }catch(e){}
   try{ if(typeof isNativeApp==='function' && isNativeApp()) scheduleNativeWakeAlarms(); }catch(e){}
 }
@@ -11347,6 +11421,186 @@ function deskSlideStep(task, step){
   step.date=dest;
   return true;
 }
+function deskOfferChange(said){
+  const low=String(said||'').toLowerCase();
+  if(!/\b(change|edit|move|shift|reschedule)\b/.test(low)) return false;
+  const when=deskTimeChange(said)||null;
+  const move=deskMoveDays(said);
+  let hits=deskScheduleHits(said);
+  if(when && when.fromH!=null){
+    const timed=hits.filter(function(h){ return deskHourMatches(h.time, when.fromH, when.fromAp); });
+    if(timed.length) hits=timed;
+  }
+  if(move && move.from!=null && move.to!=null){
+    const onDay=hits.filter(function(h){ return deskHitDay(h)===move.from; });
+    if(onDay.length) hits=onDay;
+  }
+  if(when) when.toDate=spokenDate(said)||'';
+  state.deskFlow={kind:'pick-existing', text:said, hits:hits, change:when, move:move||null};
+  deskSave();
+  return true;
+}
+function deskIsQuestion(low){
+  return /\b(where (have|did|is|was)|where'?s|have you saved|did you save|where did that|what did you do with)\b/.test(low) || /^(where|what happened to)\b/.test(low);
+}
+function deskLookup(said){
+  const low=String(said||'').toLowerCase();
+  if(!deskIsQuestion(low)) return false;
+  const words=String(said||'').toLowerCase().replace(/^(please\s+)?(where|what|when|who|how|did|do|have|has|is|are)\b/g,' ').split(/[^a-z0-9]+/).filter(function(w){
+    return w.length>2 && !{the:1,you:1,your:1,have:1,has:1,did:1,saved:1,save:1,where:1,what:1,that:1,this:1,been:1,was:1,were:1,for:1,and:1,with:1}[w];
+  });
+  function hit(title){
+    const t=String(title||'').toLowerCase();
+    if(!words.length) return false;
+    return words.every(function(w){ return t.indexOf(w)>=0; }) || words.filter(function(w){ return t.indexOf(w)>=0; }).length>=Math.min(2, words.length);
+  }
+  const lines=[];
+  (state.projects||[]).forEach(function(p){ if(p && !p.archived && hit(p.title)) lines.push({where:'Projects', title:p.title, view:'projects'}); });
+  (state.tasks||[]).forEach(function(t){ if(t && !t.done && hit(t.title)) lines.push({where:'Tasks', title:t.title, view:'tasks'}); });
+  (state.journal||[]).forEach(function(n){ if(n && hit(n.text)) lines.push({where:'Jot it', title:String(n.text||'').slice(0,80), view:'journal'}); });
+  (state.studyBlocks||[]).forEach(function(b){ if(b && hit(b.label)) lines.push({where:'Calendar', title:b.label, view:'calendar'}); });
+  (state.exercisePlan||[]).forEach(function(r){ if(r && hit(r.focus)) lines.push({where:'Exercise', title:r.focus, view:'habits'}); });
+  (state.money||[]).forEach(function(m){ if(m && hit(m.title)) lines.push({where:'Money', title:m.title, view:'money'}); });
+  (state.nudges||[]).forEach(function(n){ if(n && hit(n.name)) lines.push({where:'Nudges', title:n.name, view:'nudge'}); });
+  state.deskFlow={kind:'found', text:said, lines:lines.slice(0,6)};
+  deskSave();
+  return true;
+}
+function deskSaveProject(title, deadline, notes){
+  const id=uid();
+  const phases=buildProjectPhases('non_academic','passion', title);
+  ensureProjects().unshift({
+    id:id, title:title, kind:'non_academic', stream:'passion', subject:'Other', deadline:deadline||'',
+    linkTaskId:'', linkClassId:'', teamMode:'individual', team:[],
+    courseName:'', professor:'', prompt:notes||'',
+    phaseIndex:0, phases:phases, customItems:[], resources:[], archived:false, created:Date.now()
+  });
+  return id;
+}
+function deskPlaces(){
+  return [
+    {id:'appointment', name:'Appointment', where:'Calendar. That time is blocked so it is not double-booked.'},
+    {id:'task', name:'Task', where:'Tasks. If it has a date, it also shows on Today.'},
+    {id:'exercise', name:'Exercise', where:'Healthy Habits, and that time on the calendar.'},
+    {id:'project', name:'Project', where:'Projects. Open Projects to work through it.'},
+    {id:'idea', name:'Note', where:'Jot it. You can read it again there.'},
+    {id:'money', name:'Money', where:'Money. Money in or money out.'},
+    {id:'nudge', name:'Reminder', where:'Nudges. It can ring at that time.'}
+  ];
+}
+function deskPlace(id){
+  const all=deskPlaces();
+  for(var i=0;i<all.length;i++) if(all[i].id===id) return all[i];
+  return all[1];
+}
+function deskMoneyBits(text){
+  const low=String(text||'').toLowerCase();
+  const m=low.match(/(?:rs\.?|rupees?|₹)\s*(\d+(?:\.\d{1,2})?)|\b(\d+(?:\.\d{1,2})?)\b/);
+  const amount=m?Number(m[1]||m[2]||0):0;
+  let type='';
+  if(/\b(spent|paid|expense|bought|cost)\b/.test(low)) type='expense';
+  else if(/\b(got|received|income|earned)\b/.test(low)) type='income';
+  return {amount:amount, type:type};
+}
+function deskMarkAsked(key){
+  if(!key) return;
+  if(!state.notifiedKeys) state.notifiedKeys=[];
+  if(state.notifiedKeys.indexOf(key)<0) state.notifiedKeys.push(key);
+}
+function deskHabitSaid(said){
+  const low=String(said||'').toLowerCase();
+  if(/\b(remind|alarm|nudge|every|appointment|meeting)\b/.test(low)) return false;
+  const today=todayStr();
+  try{ ensureHabitPlans(); }catch(e){}
+  const no=/\b(did not|didn't|didnt|have not|haven't|havent|no|not yet)\b/.test(low);
+  function done(line){
+    state.deskFlow=null;
+    state.deskSaid='';
+    state.deskReply=line;
+    state.view='today';
+    deskSave();
+    return true;
+  }
+  if(/\b(hydrat\w*|drank|drunk|water)\b/.test(low)){
+    state.habitAsk={log:'water', date:today, kind:'yesno', text:'Did you Hydrate?'};
+    answerHabitAsk(no?'no':'yes');
+    deskMarkAsked('water:'+today+':0');
+    deskMarkAsked('water:'+today+':1');
+    return done(no?'Saved with the water check. Not this time.':'Saved with the water check. Yes.');
+  }
+  if(/\b(ate|eaten|meal|breakfast|lunch|dinner)\b/.test(low)){
+    state.habitAsk={log:'meal', date:today, kind:'yesno', text:'Did you eat a real meal today?'};
+    answerHabitAsk(no?'no':'yes');
+    deskMarkAsked('meal:'+today);
+    return done(no?'Saved with the meal check. Not this time.':'Saved with the meal check. Yes.');
+  }
+  if(/\b(slept|sleep|asleep)\b/.test(low)){
+    const m=low.match(/\b(\d+(?:\.\d+)?)\s*(?:h|hours?)?\b/);
+    const hours=m?m[1]:'';
+    if(!hours) return false;
+    state.habitAsk={log:'sleep', date:today, kind:'sleep'};
+    saveSleepHours(hours);
+    deskMarkAsked('sleep:'+today);
+    return done('Saved with the sleep check. '+hours+' hours.');
+  }
+  if(/\b(screen|screens)\b/.test(low)){
+    const hm=low.match(/(\d+)\s*(?:h|hours?)/);
+    const mm=low.match(/(\d+)\s*(?:m|mins?|minutes?)/);
+    const hours=hm?Number(hm[1]):0;
+    const mins=mm?Number(mm[1]):(hm?0:(Number((low.match(/\b(\d+)\b/)||[])[1])||0));
+    if(!hours && !mins) return false;
+    if(!state.screenLog) state.screenLog={};
+    state.screenLog[today]=hours+'h '+mins+'m';
+    deskMarkAsked('screen:'+today);
+    return done('Saved with the screen check. '+hours+'h '+mins+'m.');
+  }
+  if(/\b(i am|i'm|im|feeling|feel)\b/.test(low) && /\b(great|good|okay|ok|fine|tired|low|sad|awful|bad|happy)\b/.test(low) && !/\boverwhelmed\b/.test(low)){
+    let mood=3;
+    if(/\b(great|happy)\b/.test(low)) mood=5;
+    else if(/\b(good)\b/.test(low)) mood=4;
+    else if(/\b(okay|ok|fine)\b/.test(low)) mood=3;
+    else if(/\b(tired|low)\b/.test(low)) mood=2;
+    else mood=1;
+    state.habitAsk={log:'mood', date:today, kind:'mood', text:'How are you?'};
+    answerMoodAsk(mood);
+    deskMarkAsked('mood:'+today);
+    return done('Saved with the mood check.');
+  }
+  return false;
+}
+function deskPropose(text){
+  const low=String(text||'').toLowerCase();
+  const money=deskMoneyBits(text);
+  let place='';
+  let note='';
+  if(/\bprojects?\b/.test(low)) place='project';
+  else if(money.amount && money.type) place='money';
+  else if(/\b(remind me|set a reminder|set an alarm|nudge me|wake me)\b/.test(low)) place='nudge';
+  else if(deskIsExercise(text)) place='exercise';
+  else if(deskPullClocks(text).length) place='appointment';
+  else if(/\b(idea|note|jot|remember|comic|story)\b/.test(low)) place='idea';
+  else if(/\b(task|assignment|homework|due|must|finish|complete)\b/.test(low)) place='task';
+  else if(/\b(call|phone|whatsapp|text|email|e-mail)\b/.test(low)){
+    place='task';
+    note='I cannot place a call or send a message. This only keeps a reminder.';
+  }
+  state.deskSaid='';
+  state.deskReply='';
+  if(!place){
+    state.deskFlow={kind:'sort', text:text};
+  } else {
+    state.deskFlow={kind:'confirm-place', place:place, text:text, date:spokenDate(text)||'', amount:money.amount||0, moneyType:money.type||'', note:note};
+  }
+  deskSave();
+}
+function deskFileNew(text){
+  deskPropose(text);
+}
+function deskWithNav(html){
+  if(!html) return '';
+  const nav='<div class="desk-actions" style="margin-top:10px"><button type="button" class="btn ghost" data-desk="back" aria-label="Back">←</button><button type="button" class="btn ghost" data-desk="fwd" aria-label="Forward">→</button><button type="button" class="btn ghost" data-desk="drop">Delete</button></div>';
+  return html.replace(/<\/div>\s*$/, nav+'</div>');
+}
 function deskHandle(raw){
   const said=String(raw||'').replace(/\s+/g,' ').trim();
   if(!said) return;
@@ -11374,22 +11628,54 @@ function deskHandle(raw){
       return;
     }
   }
+  state.deskPast=[];
+  state.deskFuture=[];
+  if(deskHabitSaid(said)) return;
+  if(deskChallenge(said)) return;
+  deskReadLocal(said);
+}
+function deskReadLocal(said){
+  const low=String(said||'').toLowerCase();
+  if(deskLookup(said)) return;
   if(/^(please\s+)?(delete|remove|cancel)\b/.test(low)){
-    const hits=deskNarrowHits(said, deskScheduleHits(said));
-    state.deskFlow={kind:'confirm-delete', text:said, hits:hits};
+    state.deskFlow={kind:'confirm-delete', text:said, hits:deskBestHits(said)};
     deskSave();
     return;
   }
-  if(/^(please\s+)?(edit|change|move|shift|reschedule)\b/.test(low)){
-    const move=deskMoveDays(said);
-    let hits=deskScheduleHits(said);
-    if(move) hits=hits.filter(function(h){ return deskHitDay(h)===move.from; });
-    state.deskFlow={kind:'confirm-move', text:said, hits:hits, toDay:move?move.to:null, fromDay:move?move.from:null};
+  if(deskOfferChange(said)) return;
+  if(/^(what|who|why|how many|how does|define|explain)\b/.test(low)){
+    state.deskFlow={kind:'model-ask', text:said, question:'I only keep your day. I cannot answer a general question.'};
+    state.deskSaid='';
     deskSave();
     return;
   }
-  state.deskFlow={kind:'review', text:said};
+  deskPropose(said);
+}
+function deskChallenge(said){
+  const low=String(said||'').toLowerCase();
+  const map=[
+    ['cant_start', /\b(can'?t start|cannot (?:get )?start\w*|hard to start)\b/],
+    ['too_much', /\b(overwhelmed|too much|too many things)\b/],
+    ['list_freeze', /\b(list freezes|looking at (?:my )?list|shut down)\b/],
+    ['bounce', /\b(keep switching|jumping between|can'?t stay on)\b/],
+    ['what_next', /\b(don'?t know (?:where to start|what to do)|what (?:do i|to) do next|where to start)\b/],
+    ['miss_due', /\b(miss (?:a |the )?due|afraid .{0,24}due|deadline)\b/],
+    ['schedule_tight', /\b(schedule stress|plans stress|calendar freezes)\b/],
+    ['life_blur', /\b(study and (?:my )?personal|work and rest|life mix)\b/],
+    ['adhd_brain', /\badhd\b/]
+  ];
+  let id='';
+  for(let i=0;i<map.length;i++){ if(map[i][1].test(low)){ id=map[i][0]; break; } }
+  if(!id || !CHALLENGE_PATHS[id]) return false;
+  const ch=(CHALLENGES||[]).filter(function(c){ return c.id===id; })[0];
+  state.deskFlow={kind:'challenge', text:said, challenge:id, title:ch?ch.title:'This'};
+  state.deskSaid='';
+  state.deskReply='';
   deskSave();
+  return true;
+}
+function deskRules(said){
+  deskReadLocal(said);
 }
 function deskStopWords(){
   return {the:1,a:1,an:1,my:1,me:1,to:1,for:1,in:1,on:1,and:1,or:1,of:1,with:1,delete:1,remove:1,cancel:1,edit:1,change:1,move:1,shift:1,reschedule:1,open:1,show:1,schedule:1,calendar:1,appointment:1,appointments:1,task:1,tasks:1,morning:1,evening:1,afternoon:1,night:1,today:1,tomorrow:1,please:1,from:1,this:1,that:1};
@@ -11427,6 +11713,27 @@ function deskHitDay(h){
   if(h.day!=null && h.day!=='') return Number(h.day);
   return null;
 }
+function deskNameWords(text){
+  let s=String(text||'').toLowerCase();
+  s=s.replace(/^(please\s+)?(delete|remove|cancel)\b/,' ');
+  const skip={the:1,a:1,an:1,my:1,me:1,to:1,for:1,in:1,on:1,and:1,or:1,of:1,with:1,please:1,this:1,that:1,from:1,entry:1,entries:1};
+  return s.split(/[^a-z0-9]+/).filter(function(w){ return w.length>2 && !skip[w]; });
+}
+function deskBestHits(text){
+  const words=deskNameWords(text);
+  let hits=deskNarrowHits(text, deskScheduleHits(text));
+  if(!words.length || !hits.length) return hits;
+  let best=0;
+  hits.forEach(function(h){
+    const t=String(h.title||'').toLowerCase();
+    let n=0;
+    words.forEach(function(w){ if(t.indexOf(w)>=0) n++; });
+    h.score=n;
+    if(n>best) best=n;
+  });
+  if(!best) return [];
+  return hits.filter(function(h){ return h.score===best; });
+}
 function deskNarrowHits(text, hits){
   const low=String(text||'').toLowerCase();
   const morning=/\bmorning\b/.test(low);
@@ -11456,6 +11763,76 @@ function deskMoveDays(text){
 }
 function deskDayName(n){
   return ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'][Number(n)]||'';
+}
+function deskParseAp(s){
+  const t=String(s||'').replace(/\./g,'').toLowerCase();
+  if(t.indexOf('p')===0) return 'pm';
+  if(t.indexOf('a')===0) return 'am';
+  return '';
+}
+function deskTimeChange(text){
+  const s=String(text||'').toLowerCase();
+  const num='(\\d{1,2})(?:[:.](\\d{2}))?\\s*(a\\.?m\\.?|p\\.?m\\.?)?';
+  let m=s.match(new RegExp('\\bto\\s+'+num+'\\s+instead of\\s+'+num));
+  if(m) return {toH:Number(m[1]), toM:m[2]!=null?Number(m[2]):null, toAp:deskParseAp(m[3]), fromH:Number(m[4]), fromM:m[5]!=null?Number(m[5]):null, fromAp:deskParseAp(m[6])};
+  m=s.match(new RegExp('\\bfrom\\s+'+num+'\\s+to\\s+'+num));
+  if(m) return {fromH:Number(m[1]), fromM:m[2]!=null?Number(m[2]):null, fromAp:deskParseAp(m[3]), toH:Number(m[4]), toM:m[5]!=null?Number(m[5]):null, toAp:deskParseAp(m[6])};
+  m=s.match(new RegExp('\\bto\\s+'+num+'\\b'));
+  if(m && Number(m[1])<=12) return {toH:Number(m[1]), toM:m[2]!=null?Number(m[2]):null, toAp:deskParseAp(m[3]), fromH:null, fromM:null, fromAp:''};
+  return null;
+}
+function deskHourMatches(time, h, ap){
+  if(h==null || !time) return false;
+  const hr=Number(String(time).slice(0,2));
+  if(!(hr>=0)) return false;
+  if(!ap) return (hr%12||12)===Number(h) || hr===Number(h);
+  let want=Number(h)%12;
+  if(ap==='pm') want+=12;
+  if(ap==='am' && Number(h)===12) want=0;
+  return hr===want;
+}
+function deskNewClock(oldTime, change){
+  const hr=Number(String(oldTime||'00:00').slice(0,2))||0;
+  const oldMin=Number(String(oldTime||'00:00').slice(3,5))||0;
+  const min=change.toM!=null?change.toM:oldMin;
+  let h=Number(change.toH);
+  if(change.toAp==='pm' && h<12) h+=12;
+  else if(change.toAp==='am' && h===12) h=0;
+  else if(!change.toAp && hr>=12 && h<12) h+=12;
+  else if(!change.toAp && hr<12 && h===12) h=0;
+  if(h>23 || min>59 || h<0) return String(oldTime||'').slice(0,5);
+  return String(h).padStart(2,'0')+':'+String(min).padStart(2,'0');
+}
+function deskApplyTime(hits, change){
+  (hits||[]).forEach(function(h){
+    const old=String(h.time||'').slice(0,5);
+    const toDate=change&&change.toDate;
+    const neu=deskNewClock(old, change)||old;
+    if((!neu || neu===old) && !toDate) return;
+    const delta=(Number(neu.slice(0,2))*60+Number(neu.slice(3)))-(Number(old.slice(0,2))*60+Number(old.slice(3)||0));
+    function shiftEnd(end){
+      if(!end) return end;
+      return addClockMinutes(String(end).slice(0,5), delta);
+    }
+    if(h.kind==='task'){
+      const t=(state.tasks||[]).find(function(x){ return String(x.id)===String(h.id); });
+      if(t){ t.time=neu; if(toDate) t.date=toDate; }
+    } else if(h.kind==='block'){
+      const b=(state.studyBlocks||[]).find(function(x){ return String(x.id)===String(h.id); });
+      if(b){ b.end=shiftEnd(b.end); b.start=neu; if(toDate) b.date=toDate; }
+    } else if(h.kind==='class'){
+      const c=(state.classes||[]).find(function(x){ return String(x.id)===String(h.id); });
+      if(c){ c.end=shiftEnd(c.end); c.start=neu; }
+    } else if(h.kind==='nudge'){
+      const n=(state.nudges||[]).find(function(x){ return String(x.id)===String(h.id); });
+      if(n){ n.time=neu; if(toDate) n.onceDate=toDate; }
+    } else if(h.kind==='exercise'){
+      const r=(state.exercisePlan||[]).find(function(x){ return String(x.id)===String(h.id); });
+      if(r){ r.end=shiftEnd(r.end); r.start=neu; if(toDate){ r.onceDate=toDate; r.day=mondayIndex(new Date(toDate+'T12:00:00')); } }
+    }
+  });
+  try{ syncExerciseLinks(); }catch(e){}
+  try{ scheduleWakeAlarms(); }catch(e){}
 }
 function deskSeriesGroups(hits){
   const groups=[];
@@ -11550,11 +11927,33 @@ function deskApplyMove(hits, toDay){
   try{ syncExerciseLinks(); }catch(e){}
 }
 function deskPullClocks(text){
-  const s=String(text||'').toLowerCase();
+  let s=String(text||'').toLowerCase();
+  s=s.replace(/\b(\d{1,2})(?:[:.](\d{2}))?\s*(?:o'?\s*clock|oclock)\b/g, function(_, h, m){
+    const hour=Number(h);
+    const ap=(hour>=8 && hour<=11)?'am':(hour===12?'pm':'');
+    return hour+':'+(m||'00')+(ap?' '+ap:'');
+  });
+  const range=s.match(/\bfrom\s+(\d{1,2})(?:[:.](\d{2}))?\s*(a\.?m\.?|p\.?m\.?)?\s+(?:to|until|till|-)\s+(\d{1,2})(?:[:.](\d{2}))?\s*(a\.?m\.?|p\.?m\.?)?\b/);
+  if(range){
+    function one(h, min, ap, force){
+      let hour=Number(h), known=!!ap || !!force;
+      const mark=(ap||force||'').replace(/\./g,'');
+      if(mark.indexOf('p')===0 && hour<12) hour+=12;
+      if(mark.indexOf('a')===0 && hour===12) hour=0;
+      return {h:hour, min:Number(min)||0, rawH:Number(h), known:known};
+    }
+    let startAp=range[3]||'';
+    let endAp=range[6]||'';
+    const sh=Number(range[1]), eh=Number(range[4]);
+    if(!startAp && !endAp && sh>eh && eh<=11){ startAp='am'; endAp='pm'; }
+    return [one(range[1], range[2], startAp, startAp), one(range[4], range[5], endAp, endAp)];
+  }
   const out=[];
   const re=/\b(\d{1,2})(?:[:.](\d{2}))?\s*(a\.?m\.?|p\.?m\.?)?\b/g;
   let m;
   while((m=re.exec(s))){
+    const after=s.slice(m.index+m[0].length, m.index+m[0].length+14);
+    if(/^\s*(mins?|minutes?|hours?|hrs?)\b/.test(after)) continue;
     const rawH=Number(m[1]);
     const min=m[2]?Number(m[2]):0;
     if(rawH>23 || min>59) continue;
@@ -11573,9 +11972,11 @@ function deskPullClocks(text){
   return out;
 }
 function deskTitleFrom(text){
-  let t=String(text||'').replace(/\b(today|tomorrow|tonight|this morning|this afternoon|this evening)\b/ig,' ');
+  let t=String(text||'');
+  t=t.replace(/\b\d{1,2}(?:[:.]\d{2})?\s*(?:o'?\s*clock|oclock)\b/ig,' ');
+  t=t.replace(/\b(today|tomorrow|tonight|morning|afternoon|evening|night|o'?\s*clock|oclock|next|this)\b/ig,' ');
   t=t.replace(/\b\d{1,2}(?:[:.]\d{2})?\s*(?:a\.?m\.?|p\.?m\.?)?\b/ig,' ');
-  t=t.replace(/\b(at|from|to|until|till|wake me up|wake me|wake up|every|each|weekly|daily)\b/ig,' ');
+  t=t.replace(/\b(at|from|to|until|till|on|due|by|wake me up|wake me|wake up|every|each|weekly|daily|appointment|appointments)\b/ig,' ');
   t=t.replace(/\b(monday|tuesday|wednesday|thursday|friday|saturday|sunday|weekdays?|weekends?)s?\b/ig,' ');
   t=t.replace(/\s+/g,' ').trim();
   if(!t) t=String(text||'').trim()||'Untitled';
@@ -11591,24 +11992,65 @@ function deskClockBits(flow){
   });
 }
 function deskIsExercise(text){
-  return /\b(yoga|gym|workout|exercise|running|run|jog|strength|weights?|training|pilates|swim|swimming|cycling|walk|walking|hiit|cardio)\b/i.test(String(text||''));
+  return /\b(yoga|gym|workout|exercise|running|run|jog|strength|weights?|training|pilates|swim|swimming|cycling|walk|walking|hiit|cardio|meditat\w*)\b/i.test(String(text||''));
+}
+function deskExerciseTitle(text){
+  const m=String(text||'').match(/\b(meditation|meditate|yoga|gym|workout|running|run|jog|pilates|swimming|swim|cycling|walking|walk|weights?|strength|hiit|cardio)\b/i);
+  if(!m) return deskTitleFrom(text);
+  const w=m[1].toLowerCase();
+  if(w==='meditate' || w==='meditation') return 'Meditate';
+  if(w==='run' || w==='running' || w==='jog') return 'Run';
+  if(w==='swim' || w==='swimming') return 'Swim';
+  if(w==='walk' || w==='walking') return 'Walk';
+  return w.charAt(0).toUpperCase()+w.slice(1);
+}
+function deskIsAppointment(text){
+  if(deskIsExercise(text)) return false;
+  const clocks=deskPullClocks(text).filter(function(c){ return c.known || c.rawH<=12; });
+  if(!clocks.length || !spokenDate(text)) return false;
+  return true;
+}
+function deskEveryN(text){
+  const low=String(text||'').toLowerCase();
+  if(/\b(every other day|alternate days?|every second day|every two days|every 2 days|once in 2 days|once every 2 days)\b/.test(low)) return 2;
+  const m=low.match(/\b(?:every|once in|once every)\s+(\d+)\s+days?\b/);
+  if(m) return Math.max(2, Number(m[1])||2);
+  return 0;
+}
+function deskDayWords(text){
+  const cleaned=String(text||'').toLowerCase().replace(/\b(morning|evenings?|afternoons?|nights?|tonight)\b/g,' ');
+  return spokenDayHits(cleaned);
 }
 function deskExerciseRepeat(text){
   const low=String(text||'').toLowerCase();
+  const n=deskEveryN(text);
+  if(n>1) return 'every'+n;
+  if(/\b(every\s*day|everyday|each\s*day|daily)\b/.test(low)) return 'daily';
+  if(/\bevery\s+(morning|evening|afternoon|night)\b/.test(low)) return 'daily';
+  const days=deskDayWords(text);
+  if(days.length>=7) return 'daily';
+  if(/\bweekdays?\b/.test(low)) return 'weekdays';
+  if(/\bweekends?\b/.test(low)) return 'weekends';
+  if(days.length>1) return 'weekly';
   if(/\b(mondays|tuesdays|wednesdays|thursdays|fridays|saturdays|sundays)\b/.test(low)) return 'weekly';
-  if(speechWantsRepeat(text)) return 'weekly';
+  if(speechWantsRepeat(text) && days.length===1) return 'weekly';
+  if(/\bevery\s+week\b/.test(low)) return 'weekly';
   if(/\b(today|tomorrow|tonight)\b/.test(low)) return 'once';
-  if(spokenDayHits(text).length) return '';
+  if(days.length===1) return 'once';
   if(spokenDate(text)) return 'once';
   return '';
 }
 function deskExerciseSummary(flow){
   const text=flow.text||'';
-  const title=deskTitleFrom(text);
+  const title=deskExerciseTitle(text);
   const bits=deskClockBits(flow);
   const start=flow.time||bits[0]||'';
   const end=bits[1]||'';
   const clock=start?(deskClock(start)+(end?' to '+deskClock(end):'')):'no set time';
+  if(flow.repeat==='daily') return title+' goes to Exercise every day, at '+clock+'. That time is blocked on the calendar each day.';
+  if(flow.repeat==='weekdays') return title+' goes to Exercise every weekday, at '+clock+'.';
+  if(flow.repeat==='weekends') return title+' goes to Exercise every weekend day, at '+clock+'.';
+  if(/^every\d+$/.test(flow.repeat||'')) return title+' goes to Exercise every '+flow.repeat.replace('every','')+' days, at '+clock+'.';
   if(flow.repeat==='weekly'){
     const days=spokenDayHits(text);
     const day=flow.weekday!=null?Number(flow.weekday):(days.length?days[0]:null);
@@ -11620,12 +12062,23 @@ function deskExerciseSummary(flow){
 function deskAdvanceWhen(){
   const flow=state.deskFlow||{};
   const text=flow.text||'';
-  if(flow.place==='idea' || flow.place==='other'){
-    if(flow.place==='other' && deskMatchChallenge(text.toLowerCase())){
-      state.deskSaid=text;
-      deskOfferHelp();
-      return;
-    }
+  if(flow.place==='idea'){
+    deskCommitHeard();
+    return;
+  }
+  if(flow.place==='project'){
+    const known=flow.date||spokenDate(text)||'';
+    if(known && !flow.date) flow.date=known;
+    if(!flow.date && !flow.dateSkipped){ flow.kind='when'; flow.step='date'; state.deskFlow=flow; deskSave(); return; }
+    deskCommitHeard();
+    return;
+  }
+  if(flow.place==='money'){
+    const bits=deskMoneyBits(text);
+    if(!flow.amount && bits.amount) flow.amount=bits.amount;
+    if(!flow.moneyType && bits.type) flow.moneyType=bits.type;
+    if(!flow.amount){ flow.kind='when'; flow.step='money-amt'; state.deskFlow=flow; deskSave(); return; }
+    if(!flow.moneyType){ flow.kind='when'; flow.step='money-type'; state.deskFlow=flow; deskSave(); return; }
     deskCommitHeard();
     return;
   }
@@ -11633,8 +12086,12 @@ function deskAdvanceWhen(){
     if(!flow.clocks) flow.clocks=deskPullClocks(text);
     const needAmpm=(flow.clocks||[]).some(function(c){ return !c.known && c.rawH>=1 && c.rawH<=11; });
     if(needAmpm && !flow.ampm){ flow.kind='when'; flow.step='ampm'; state.deskFlow=flow; deskSave(); return; }
+    if(!flow.repeat){
+      const auto=deskExerciseRepeat(text);
+      if(auto) flow.repeat=auto;
+    }
     if(!flow.repeat){ flow.kind='when'; flow.step='repeat'; state.deskFlow=flow; deskSave(); return; }
-    const days=spokenDayHits(text);
+    const days=deskDayWords(text);
     if(flow.repeat==='weekly' && flow.weekday==null && !days.length){ flow.kind='when'; flow.step='weekday'; state.deskFlow=flow; deskSave(); return; }
     if(flow.repeat==='once' && !flow.date && !spokenDate(text)){ flow.kind='when'; flow.step='date'; state.deskFlow=flow; deskSave(); return; }
     const hasClock=(flow.clocks||[]).length>0 || !!flow.time;
@@ -11646,46 +12103,77 @@ function deskAdvanceWhen(){
   if(!flow.clocks) flow.clocks=deskPullClocks(text);
   const needAmpm=(flow.clocks||[]).some(function(c){ return !c.known && c.rawH>=1 && c.rawH<=11; });
   if(needAmpm && !flow.ampm){ flow.kind='when'; flow.step='ampm'; state.deskFlow=flow; deskSave(); return; }
+  const knownDate=flow.date||spokenDate(text)||'';
+  if(knownDate && !flow.date) flow.date=knownDate;
   if(!flow.date && !flow.dateSkipped){ flow.kind='when'; flow.step='date'; state.deskFlow=flow; deskSave(); return; }
   const hasClock=(flow.clocks||[]).length>0 || !!flow.time;
   if(!hasClock && !flow.noTime){ flow.kind='when'; flow.step='time'; state.deskFlow=flow; deskSave(); return; }
+  if(flow.place==='appointment' && !flow.remindAsked && flow.date && hasClock){
+    flow.kind='when'; flow.step='remind-early'; state.deskFlow=flow; deskSave(); return;
+  }
   if(flow.place==='task' && !flow.techniqueAsked){ flow.kind='when'; flow.step='technique'; state.deskFlow=flow; deskSave(); return; }
+  if((flow.place==='nudge' || (flow.place==='appointment' && Number(flow.remindLead)>0)) && !flow.mathAsked){
+    flow.kind='when'; flow.step='math-ask'; state.deskFlow=flow; deskSave(); return;
+  }
   deskCommitHeard();
 }
 function deskCommitHeard(){
   const flow=state.deskFlow||{};
   const text=String(flow.text||'').trim();
-  const title=deskTitleFrom(text);
+  const title=flow.place==='exercise'?deskExerciseTitle(text):deskTitleFrom(text);
   const bits=deskClockBits(flow);
   const start=flow.time||bits[0]||'';
-  const end=bits[1]||'';
+  let end=bits[1]||'';
+  if(start && (!end || end<=start)) end=addClockMinutes(start, 60);
   const date=flow.date||spokenDate(text)||'';
   if(flow.place==='exercise'){
-    const bits=deskClockBits(flow);
-    const start=flow.time||bits[0]||'';
-    const end=bits[1]||'';
-    const days=spokenDayHits(text);
-    const row={id:uid(), start:start, end:end, focus:title, details:'', km:'', from:'', to:'', onceDate:'', day:0};
-    if(flow.repeat==='weekly'){
-      row.day=flow.weekday!=null?Number(flow.weekday):(days.length?days[0]:mondayIndex(new Date()));
-      row.onceDate='';
-      row.from=todayStr();
+    const days=deskDayWords(text);
+    const row={id:uid(), start:start, end:end, focus:title, details:'', km:'', from:todayStr(), to:'', onceDate:'', day:0};
+    if(!Array.isArray(state.exercisePlan)) state.exercisePlan=[];
+    const everyN=/^every(\d+)$/.test(flow.repeat||'') ? Number(flow.repeat.slice(5)) : 0;
+    if(everyN>1){
+      state.exercisePlan.push(Object.assign({}, row, {id:uid(), every:everyN, from:date||todayStr()}));
+    } else if(flow.repeat==='daily' || flow.repeat==='weekdays' || flow.repeat==='weekends' || flow.repeat==='weekly'){
+      let use=flow.repeat==='daily' ? [0,1,2,3,4,5,6] : (flow.repeat==='weekdays' ? [0,1,2,3,4] : (flow.repeat==='weekends' ? [5,6] : []));
+      if(!use.length){
+        if(flow.weekday!=null) use=[Number(flow.weekday)];
+        else if(days.length) use=days.slice();
+        else use=[mondayIndex(new Date())];
+      }
+      const series=uid();
+      use.forEach(function(day){
+        state.exercisePlan.push({id:uid(), start:start, end:end, focus:title, details:'', km:'', from:todayStr(), to:'', onceDate:'', day:day, seriesId:series});
+      });
     } else {
       const once=date||todayStr();
       row.onceDate=once;
       row.day=mondayIndex(new Date(once+'T12:00:00'));
+      state.exercisePlan.push(row);
     }
-    if(!Array.isArray(state.exercisePlan)) state.exercisePlan=[];
-    state.exercisePlan.push(row);
     try{ syncExerciseLinks(); }catch(e){}
-  } else if(flow.place==='idea' || flow.place==='other'){
+  } else if(flow.place==='project'){
+    const title=deskTitleFrom(text);
+    deskSaveProject(title, date, text);
+    state.deskReply='Saved in Projects as "'+title+'". Open Projects to see it.';
+  } else if(flow.place==='idea'){
     if(!Array.isArray(state.journal)) state.journal=[];
     const now=new Date();
     state.journal.unshift({id:uid(), text:text, date:todayStr(), time:String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0'), filed:false});
+    state.deskReply='Saved in Jot it, as a note. Open Jot it to read it.';
+  } else if(flow.place==='money'){
+    if(!Array.isArray(state.money)) state.money=[];
+    const amt=Number(flow.amount)||deskMoneyBits(text).amount||0;
+    const type=flow.moneyType||deskMoneyBits(text).type||'expense';
+    state.money.unshift({id:uid(), title:title, amount:amt, type:type, category:'General', date:date||todayStr()});
+    state.deskReply='Saved in Money as '+(type==='income'?'money in':'money out')+', '+amt+'. Open Money to see it.';
+  } else if(flow.place==='nudge'){
+    deskPushNudge(title, start||'09:00', date||todayStr(), flow.mathYes===true);
+    state.deskReply='Saved in Nudges'+(date?' for '+deskNice(date):'')+(start?' at '+deskClock(start):'')+'. Open Nudges to see it.';
   } else if(flow.place==='task'){
     if(!Array.isArray(state.tasks)) state.tasks=[];
     const id=uid();
     state.tasks.unshift({id:id, title:title, notes:text, date:date, time:start, priority:'medium', urgent:false, important:true, eisSet:false, tier:'could', frog:false, context:'', technique:flow.technique||'', meetingUrl:'', nudgeWhen:'none', reminderLeads:[], reminderTime:'', remindOn:'', startDate:'', startTime:'', startReminderMinutes:[], chunks:[], checkpoints:[], pomodoros:0, done:false, whenThen:{}, rewarding:{}, strategic:{}, flip:{}, created:Date.now()});
+    state.deskReply='Saved in Tasks'+(date?' for '+deskNice(date):'')+(start?' at '+deskClock(start):'')+'.';
     if(flow.technique==='bitesize'){
       state.deskFlow={kind:'finish', taskId:id};
       state.view='today';
@@ -11701,7 +12189,13 @@ function deskCommitHeard(){
     if(date && start){
       if(!Array.isArray(state.studyBlocks)) state.studyBlocks=[];
       state.studyBlocks.push({id:uid(), date:date, start:start, end:end, label:title, meetingUrl:'', room:'', kind:'other', alarmMinutes:0});
-      if(/\bwake me\b|\bwake up\b/i.test(text)) deskPushNudge('Wake up', start, date);
+      const span=end && end!==start ? (' to '+deskClock(end)) : '';
+      const early=Number(flow.remindLead)>0 ? (' A reminder is set for '+deskClock(addClockMinutes(start, -Number(flow.remindLead)))+'.') : ' No earlier reminder.';
+      state.deskReply='Saved on the calendar as "'+title+'", '+deskNice(date)+', '+deskClock(start)+span+'.'+early;
+      if(/\bwake me\b|\bwake up\b/i.test(text)) deskPushNudge('Wake up', start, date, flow.mathYes===true);
+      if(flow.place==='appointment' && Number(flow.remindLead)>0){
+        deskPushNudge(title, addClockMinutes(start, -Number(flow.remindLead)), date, flow.mathYes===true);
+      }
     } else if(!date && !start){
       if(!Array.isArray(state.tasks)) state.tasks=[];
       state.tasks.unshift({id:uid(), title:title, notes:text, date:'', time:'', priority:'medium', urgent:false, important:true, eisSet:false, tier:'could', frog:false, context:'', technique:'', meetingUrl:'', nudgeWhen:'none', reminderLeads:[], reminderTime:'', remindOn:'', startDate:'', startTime:'', startReminderMinutes:[], chunks:[], checkpoints:[], pomodoros:0, done:false, whenThen:{}, rewarding:{}, strategic:{}, flip:{}, created:Date.now()});
@@ -11710,8 +12204,14 @@ function deskCommitHeard(){
       state.studyBlocks.push({id:uid(), date:date||todayStr(), start:start, end:end, label:title, meetingUrl:'', room:'', kind:'other', alarmMinutes:0});
     }
   }
-  state.deskFlow=null;
   state.deskSaid='';
+  if(!state.deskReply){
+    if(flow.place==='exercise') state.deskReply='Saved in Exercise as "'+title+'". That time is blocked on the calendar.';
+    else if(flow.place==='task') state.deskReply='Saved in Tasks.';
+    else state.deskReply='Saved.';
+  }
+  const savedText=state.deskReply||'Saved.';
+  state.deskFlow={kind:'saved', text:savedText};
   state.deskReply='';
   state.view='today';
   deskSave();
@@ -11719,12 +12219,69 @@ function deskCommitHeard(){
 function deskFlowHtml(){
   const flow=state.deskFlow;
   if(!flow) return '';
+  if(flow.kind==='saved'){
+    return `<div class="card"><p style="margin:0 0 8px">${escapeHtml(flow.text||'Saved.')}</p><div class="desk-actions"><button type="button" class="btn" data-desk="confirm-no">OK</button></div></div>`;
+  }
+  if(flow.kind==='found'){
+    const lines=flow.lines||[];
+    if(!lines.length) return `<div class="card"><p style="margin:0">I have not saved that yet.</p></div>`;
+    const rows=lines.map(function(l){ return `<div class="desk-row"><span>${escapeHtml(l.title)}</span><span>${escapeHtml(l.where)}</span></div>`; }).join('');
+    return `<div class="card"><p style="margin:0 0 8px">Here is where it is.</p>${rows}<div class="desk-actions"><button type="button" class="btn" data-desk="open-found" data-val="${escapeHtml(lines[0].view)}">Open ${escapeHtml(lines[0].where)}</button></div></div>`;
+  }
+  if(flow.kind==='confirm-project'){
+    const title=deskTitleFrom(flow.text||'');
+    const when=flow.date?' I already have '+deskNice(flow.date)+'.':'';
+    return `<div class="card"><p style="margin:0 0 8px">This sounds like a project. Save ${escapeHtml(title)} in Projects?${escapeHtml(when)}</p><div class="desk-actions"><button type="button" class="btn" data-desk="project-yes">Yes, in Projects</button><button type="button" class="btn ghost" data-desk="project-no">Not a project</button></div></div>`;
+  }
+  if(flow.kind==='change-clock'){
+    return `<div class="card"><p style="margin:0 0 8px">New time for ${escapeHtml(flow.title||'this')}?</p><input id="deskWhenTime" type="time"><div class="desk-actions"><button type="button" class="btn" data-desk="which-time">Use this time</button></div></div>`;
+  }
+  if(flow.kind==='pick-existing'){
+    const groups=deskSeriesGroups(flow.hits||[]).slice(0,6);
+    const when=flow.change||null;
+    const lines=groups.map(function(g,i){
+      let extra='';
+      if(when && when.toH!=null){
+        const neu=deskNewClock(g.time, when);
+        extra=' → '+deskClock(neu)+(when.toDate?' on '+deskNice(when.toDate):'');
+      } else if(flow.move && flow.move.to!=null){
+        extra=' → '+deskDayName(flow.move.to);
+      }
+      return `<button type="button" class="btn ghost" data-desk="pick-hit" data-i="${i}" style="width:100%;text-align:left;margin-bottom:6px">${escapeHtml(g.title)} · ${escapeHtml(deskClock(g.time)||'no time')}${escapeHtml(extra)}</button>`;
+    }).join('');
+    const ask=groups.length?'Is this one you already have?':'I can\'t find an existing one with that name.';
+    return `<div class="card"><p style="margin:0 0 8px">${ask}</p>${lines}<div class="desk-actions"><button type="button" class="btn" data-desk="change-new">This is new</button></div></div>`;
+  }
+  if(flow.kind==='pick-delete'){
+    const groups=deskSeriesGroups(flow.hits||[]).slice(0,6);
+    const lines=groups.map(function(g,i){
+      return `<button type="button" class="btn ghost" data-desk="delete-one" data-i="${i}" style="width:100%;text-align:left;margin-bottom:6px">${escapeHtml(g.title)}${g.time?' · '+escapeHtml(deskClock(g.time)):''}</button>`;
+    }).join('');
+    return `<div class="card"><p style="margin:0 0 8px">Which one should I delete?</p>${lines}</div>`;
+  }
   if(flow.kind==='confirm-delete'){
     const groups=deskSeriesGroups(flow.hits||[]);
     if(!groups.length) return `<div class="card"><b>I can't find that.</b><p style="margin:8px 0 0">Nothing was deleted. Say the name again, or open the calendar and delete it there.</p><div class="desk-actions"><button type="button" class="btn ghost" data-desk="confirm-no">OK</button></div></div>`;
-    const series=groups.some(deskGroupRepeats);
+    if(groups.length>1){
+      const same=groups.every(function(g){ return String(g.title||'').toLowerCase()===String(groups[0].title||'').toLowerCase(); });
+      if(!same){
+        state.deskFlow.kind='pick-delete';
+        return deskFlowHtml();
+      }
+    }
+    const series=groups.length>1 || groups.some(deskGroupRepeats);
     const lines=groups.map(function(g){ return `<div class="desk-row"><span>${escapeHtml(deskGroupLine(g))}</span></div>`; }).join('');
-    return `<div class="card"><p style="margin:0 0 8px">${series?'This repeats. Delete the whole series?':'Delete this?'}</p>${lines}<div class="desk-actions"><button type="button" class="btn" data-desk="confirm-yes-delete">${series?'Delete the series':'Delete'}</button><button type="button" class="btn ghost" data-desk="confirm-no">Keep</button></div></div>`;
+    return `<div class="card"><p style="margin:0 0 8px">${series?'These are the same name. Delete all of them?':'Delete this?'}</p>${lines}<div class="desk-actions"><button type="button" class="btn" data-desk="confirm-yes-delete">${series?'Delete all':'Delete'}</button><button type="button" class="btn ghost" data-desk="confirm-no">Keep</button></div></div>`;
+  }
+  if(flow.kind==='confirm-time'){
+    const groups=deskSeriesGroups(flow.hits||[]);
+    if(!groups.length) return `<div class="card"><b>I can't find that.</b><p style="margin:8px 0 0">Nothing was changed. Say the name and the old time, like change hearing aid to 10 instead of 9.</p><div class="desk-actions"><button type="button" class="btn ghost" data-desk="confirm-no">OK</button></div></div>`;
+    const lines=groups.map(function(g){
+    const neu=deskNewClock(g.time, flow.change||{});
+    const day=flow.change&&flow.change.toDate?' on '+deskNice(flow.change.toDate):'';
+    return `<div class="desk-row"><span>${escapeHtml(g.title)}</span><span>${escapeHtml(deskClock(g.time))} → ${escapeHtml(deskClock(neu))}${escapeHtml(day)}</span></div>`;
+    }).join('');
+    return `<div class="card"><p style="margin:0 0 8px">Change this time?</p>${lines}<div class="desk-actions"><button type="button" class="btn" data-desk="confirm-yes-time">Change</button><button type="button" class="btn ghost" data-desk="confirm-no">Keep</button></div></div>`;
   }
   if(flow.kind==='confirm-move'){
     const groups=deskSeriesGroups(flow.hits||[]);
@@ -11737,11 +12294,46 @@ function deskFlowHtml(){
   if(flow.kind==='review'){
     return `<div class="card"><label for="deskReview">Check this. Change anything that is wrong.</label><textarea id="deskReview" rows="3">${escapeHtml(flow.text||'')}</textarea><div class="desk-actions"><button type="button" class="btn" data-desk="keep">Keep</button><button type="button" class="btn ghost" data-desk="drop">Delete</button></div></div>`;
   }
+  if(flow.kind==='challenge'){
+    const ids=(CHALLENGE_PATHS[flow.challenge]||[]).filter(function(k){ return k!=='challenges_home'; }).slice(0,4);
+    const buttons=ids.map(function(k){
+      const t=SB_TOOLS[k]; if(!t) return '';
+      return `<button type="button" class="btn ghost" data-desk="use-tool" data-val="${k}" style="width:100%;text-align:left;margin-bottom:6px"><b>${escapeHtml(t.title)}</b><br><span style="font-weight:500">${escapeHtml(t.desc)}</span></button>`;
+    }).join('');
+    return `<div class="card"><p style="margin:0 0 8px">For ${escapeHtml(flow.title||'this')}, pick one. It opens that tool.</p>${buttons}</div>`;
+  }
+  if(flow.kind==='ask-kind'){
+    return `<div class="card"><p style="margin:0 0 8px">${escapeHtml(flow.text||'')}</p><p style="margin:0 0 8px">Which of these is it?</p><div class="desk-actions"><button type="button" class="btn" data-desk="sort-as" data-val="task">Task</button><button type="button" class="btn ghost" data-desk="sort-as" data-val="appointment">Appointment</button><button type="button" class="btn ghost" data-desk="sort-as" data-val="idea">Idea</button><button type="button" class="btn ghost" data-desk="place-list">Other</button></div></div>`;
+  }
+  if(flow.kind==='reading'){
+    const pct=Number(flow.progress)||0;
+    const load=pct>0 && pct<100 ? (' Loading the assistant, first time only. '+pct+'%.') : '';
+    return `<div class="card"><p style="margin:0">Reading that.${escapeHtml(load)}</p></div>`;
+  }
+  if(flow.kind==='model-ask'){
+    return `<div class="card"><p style="margin:0 0 8px">${escapeHtml(flow.question||'I am not sure where this goes.')}</p><div class="desk-actions"><button type="button" class="btn" data-desk="place-list">Show the places</button></div></div>`;
+  }
+  if(flow.kind==='confirm-place'){
+    const place=deskPlace(flow.place);
+    return `<div class="card"><p style="margin:0 0 8px">${escapeHtml(flow.text||'')}</p><p style="margin:0 0 8px">Save this in ${escapeHtml(place.name)}? ${escapeHtml(place.where)}</p>${flow.note?`<p style="margin:0 0 8px">${escapeHtml(flow.note)}</p>`:''}<div class="desk-actions"><button type="button" class="btn" data-desk="place-yes">Yes, ${escapeHtml(place.name)}</button><button type="button" class="btn ghost" data-desk="place-list">Not this</button><button type="button" class="btn ghost" data-desk="drop">Delete</button></div></div>`;
+  }
   if(flow.kind==='sort'){
-    return `<div class="card"><p style="margin:0 0 8px">${escapeHtml(flow.text||'')}</p><p style="margin:0 0 8px">What is this?</p><div class="desk-actions"><button type="button" class="btn" data-desk="sort-as" data-val="appointment">Appointment</button><button type="button" class="btn ghost" data-desk="sort-as" data-val="task">Task</button><button type="button" class="btn ghost" data-desk="sort-as" data-val="exercise">Exercise</button><button type="button" class="btn ghost" data-desk="sort-as" data-val="idea">Idea</button><button type="button" class="btn ghost" data-desk="sort-as" data-val="other">Something else</button></div></div>`;
+    const rows=deskPlaces().map(function(p){
+      return `<button type="button" class="btn ghost" data-desk="sort-as" data-val="${p.id}" style="width:100%;text-align:left;margin-bottom:6px"><b>${escapeHtml(p.name)}</b><br><span style="font-weight:500">${escapeHtml(p.where)}</span></button>`;
+    }).join('');
+    return `<div class="card"><p style="margin:0 0 8px">${escapeHtml(flow.text||'')}</p><p style="margin:0 0 8px">Where should I keep this?</p>${rows}<div class="desk-actions"><button type="button" class="btn ghost" data-desk="drop">Delete</button></div></div>`;
+  }
+  if(flow.kind==='when' && flow.step==='money-amt'){
+    return `<div class="card"><p style="margin:0 0 8px">How much?</p><input id="deskMoneyAmt" type="number" inputmode="decimal" min="0" step="1"><div class="desk-actions"><button type="button" class="btn" data-desk="money-amt">Use this amount</button></div></div>`;
+  }
+  if(flow.kind==='when' && flow.step==='money-type'){
+    return `<div class="card"><p style="margin:0 0 8px">Money in, or money out?</p><div class="desk-actions"><button type="button" class="btn" data-desk="money-type" data-val="income">Money in</button><button type="button" class="btn ghost" data-desk="money-type" data-val="expense">Money out</button></div></div>`;
+  }
+  if(flow.kind==='when' && flow.step==='math-ask'){
+    return `<div class="card"><p style="margin:0 0 8px">When this rings, should a short maths problem be the way to stop it? It is off unless you ask for it.</p><div class="desk-actions"><button type="button" class="btn" data-desk="math-no">No maths</button><button type="button" class="btn ghost" data-desk="math-yes">Yes, ask a maths problem</button></div></div>`;
   }
   if(flow.kind==='when' && flow.step==='repeat'){
-    return `<div class="card"><p style="margin:0 0 8px">Just this once, or every week?</p><div class="desk-actions"><button type="button" class="btn" data-desk="repeat" data-val="once">Just this once</button><button type="button" class="btn ghost" data-desk="repeat" data-val="weekly">Every week</button></div></div>`;
+    return `<div class="card"><p style="margin:0 0 8px">Just this once, every day, or every week?</p><div class="desk-actions"><button type="button" class="btn" data-desk="repeat" data-val="once">Just this once</button><button type="button" class="btn ghost" data-desk="repeat" data-val="daily">Every day</button><button type="button" class="btn ghost" data-desk="repeat" data-val="weekly">Every week</button></div></div>`;
   }
   if(flow.kind==='when' && flow.step==='weekday'){
     const names=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
@@ -11751,7 +12343,8 @@ function deskFlowHtml(){
     return `<div class="card"><p style="margin:0 0 8px">That time could be morning or later. Which is it?</p><div class="desk-actions"><button type="button" class="btn" data-desk="ampm" data-val="morning">Morning</button><button type="button" class="btn ghost" data-desk="ampm" data-val="afternoon">Afternoon</button><button type="button" class="btn ghost" data-desk="ampm" data-val="evening">Evening</button></div></div>`;
   }
   if(flow.kind==='when' && flow.step==='date'){
-    return `<div class="card"><p style="margin:0 0 8px">Which day?</p><div class="desk-actions"><button type="button" class="btn" data-desk="which-day" data-val="today">Today</button><button type="button" class="btn ghost" data-desk="which-day" data-val="tomorrow">Tomorrow</button><button type="button" class="btn ghost" data-desk="which-day" data-val="none">No date</button></div><label style="margin-top:8px">Or pick a date</label><input id="deskWhenDate" type="date"><div class="desk-actions"><button type="button" class="btn ghost" data-desk="which-day" data-val="pick">Use that date</button></div></div>`;
+    const ask=flow.place==='project'?'When is it due?':'Which day?';
+    return `<div class="card"><p style="margin:0 0 8px">${ask}</p><div class="desk-actions"><button type="button" class="btn" data-desk="which-day" data-val="today">Today</button><button type="button" class="btn ghost" data-desk="which-day" data-val="tomorrow">Tomorrow</button><button type="button" class="btn ghost" data-desk="which-day" data-val="none">No date</button></div><label style="margin-top:8px">Or pick a date</label><input id="deskWhenDate" type="date"><div class="desk-actions"><button type="button" class="btn ghost" data-desk="which-day" data-val="pick">Use that date</button></div></div>`;
   }
   if(flow.kind==='when' && flow.step==='exercise-check'){
     return `<div class="card"><p style="margin:0 0 8px">${escapeHtml(flow.summary||'')}</p><div class="desk-actions"><button type="button" class="btn" data-desk="confirm-exercise">Save</button><button type="button" class="btn ghost" data-desk="drop">Delete</button></div></div>`;
@@ -11761,6 +12354,13 @@ function deskFlowHtml(){
   }
   if(flow.kind==='when' && flow.step==='time'){
     return `<div class="card"><p style="margin:0 0 8px">What time? Leave it blank only if there is no time.</p><input id="deskWhenTime" type="time"><div class="desk-actions"><button type="button" class="btn" data-desk="which-time">Use this time</button><button type="button" class="btn ghost" data-desk="no-time">No time</button></div></div>`;
+  }
+  if(flow.kind==='when' && flow.step==='remind-early'){
+    const bits=deskClockBits(flow);
+    const start=flow.time||bits[0]||'';
+    const two=start?deskClock(addClockMinutes(start, -120)):'';
+    const one=start?deskClock(addClockMinutes(start, -60)):'';
+    return `<div class="card"><p style="margin:0 0 8px">${escapeHtml(deskTitleFrom(flow.text||''))} is at ${escapeHtml(deskClock(start))} on ${escapeHtml(deskNice(flow.date))}.</p><p style="margin:0 0 8px">Want a reminder earlier that day, so you can get there?</p><div class="desk-actions"><button type="button" class="btn" data-desk="remind-early" data-val="120">Yes, at ${escapeHtml(two)}</button><button type="button" class="btn ghost" data-desk="remind-early" data-val="60">Yes, at ${escapeHtml(one)}</button><button type="button" class="btn ghost" data-desk="remind-early" data-val="0">No reminder</button></div></div>`;
   }
   const bubble='';
   if(flow.kind==='wake'){
@@ -12098,7 +12698,7 @@ function cleanPractice(text){
 function skillDrill(area, day, step){
   const list=skillList(area);
   const item=list[day%list.length];
-  const text=struggleWho()==='adult'?item.a:item.s;
+  const text=item.s||item.a||'';
   if(item.clock){
     const secs=item.clock;
     if((step||0)===0) return {prompt:text, options:[['start','Start the guess']], more:true};
@@ -12126,7 +12726,7 @@ function doseAreaCard(area){
   const text=String(drill.prompt||'').replace(/\s*Tap I did this\.?/gi,'').trim();
   const wantsBox=/\btype\b|box below/i.test(text);
   const saved=(state.skillDraft && state.skillDraft.date===todayStr() && state.skillDraft.area===area) ? state.skillDraft.text : '';
-  const box=wantsBox ? `<label for="skillLine" style="display:block;font-weight:750;margin:0 0 6px">Type it in this box</label><textarea id="skillLine" rows="3" placeholder="Type it here" style="width:100%;box-sizing:border-box;margin-bottom:8px">${escapeHtml(saved)}</textarea><p class="skill-note">This stays on your day after you tap Done.</p>` : '';
+  const box=wantsBox ? `<button type="button" class="btn" data-dose="open-box">Type it</button>${saved?`<p class="skill-note">${escapeHtml(saved)}</p>`:'<p class="skill-note">This opens its own box. It is not part of the page.</p>'}` : '';
   return skillFrame(info.title, day+1, list.length, `<p class="skill-ask">${escapeHtml(text)}</p>${box}`, buttons);
 }
 function doseCardHtml(){
@@ -12134,7 +12734,8 @@ function doseCardHtml(){
   if(flow && flow.kind && flow.kind!=='planned' && flow.kind!=='reminded') return '';
   const today=todayStr();
   if(!state.struggle || !state.struggle.area){
-    if(!(state.struggle && state.struggle.skipped===today)) return struggleCardHtml();
+    if(state.struggle && state.struggle.skipped===todayStr()) return '';
+    return struggleCardHtml();
   }
   const study=doseStudyTask();
   if(study && !study.studyPlan && deskDaysBetween(study.date)>=0){
@@ -12269,6 +12870,7 @@ function doseAct(btn){
     persistRender();
     return;
   }
+  if(act==='open-box'){ state.skillBox=true; persistRender(); return; }
   if(act==='skill'){
     const area=btn.getAttribute('data-area')||'start';
     if(val==='skip'){ state.skillStep=0; finish(); persistRender(); return; }
@@ -12278,7 +12880,7 @@ function doseAct(btn){
     if(drill.more){ state.skillStep=(state.skillStep||0)+1; persistRender(); return; }
     if(val==='go'){ state.deskTimer={ends:Date.now()+2*60*1000}; }
     const line=document.getElementById('skillLine');
-    const wrote=line ? String(line.value||'').trim() : '';
+    const wrote=line ? String(line.value||'').trim() : ((state.skillDraft && state.skillDraft.text)||'');
     state.skillLog=state.skillLog||[];
     state.skillLog.push({area:area, day:skillDay(), val:val, note:wrote, at:Date.now()});
     if(wrote) state.skillDraft={date:todayStr(), area:area, text:wrote};
@@ -12417,7 +13019,7 @@ function viewDesk(){
   try{ deskCheckin(); }catch(e){}
   const fk=state.deskFlow && state.deskFlow.kind;
   if(fk && /^lesson/.test(fk)){ state.deskFlow=null; state.deskSaid=''; }
-  state.deskReply='';
+  const reply=state.deskReply?`<p class="skill-note">${escapeHtml(state.deskReply)}</p>`:'';
   try{
     const today=todayStr();
     const tom=tomorrowStr();
@@ -12463,10 +13065,14 @@ function viewDesk(){
     nextHtml=`<div class="nextup"><div class="desk-kicker">Next up · ${escapeHtml(soon)}</div><p style="margin:6px 0 0"><b>${escapeHtml(next.title)}</b></p><p style="margin:2px 0 0;color:var(--muted)">${escapeHtml(deskClock(next.time))}${next.extra?' · '+escapeHtml(next.extra):''}</p></div>`;
   }
   const todayRows=[].concat(later.slice(0,5).map(function(item){ return row(item, false); }), earlier.slice(-5).map(function(item){ return row(item, true); }));
-  const laterHtml=todayRows.length?`<div class="desk-kicker" style="margin-top:8px">Today</div>${todayRows.join('')}`:'';
-  const tomHtml=`<div class="desk-kicker" style="margin-top:16px">Tomorrow</div>`+(tom.length?tom.slice(0,4).map(function(item){ return row(item, false); }).join(''):`<p style="color:var(--muted);margin:8px 0">Nothing saved for tomorrow yet.</p>`);
+  const todayOpen=state.deskTodayOpen===true;
+  const tomOpen=state.sneakTomorrow===true;
+  const todayBody=todayRows.length?todayRows.join(''):`<p style="color:var(--muted);margin:8px 0">Nothing else saved for today.</p>`;
+  const tomBody=tom.length?tom.slice(0,8).map(function(item){ return row(item, false); }).join(''):`<p style="color:var(--muted);margin:8px 0">Nothing saved for tomorrow yet.</p>`;
+  const laterHtml=`<button type="button" id="deskTodayBtn" class="desk-fold" aria-expanded="${todayOpen?'true':'false'}"><span class="mark" aria-hidden="true">${todayOpen?'▾':'▸'}</span> Today <span style="margin-left:auto;font-weight:600;font-size:.85rem">${todayOpen?'Hide':'Show'}</span></button>`+(todayOpen?todayBody:'');
+  const tomHtml=`<button type="button" id="sneakTomBtn" class="desk-fold" aria-expanded="${tomOpen?'true':'false'}"><span class="mark" aria-hidden="true">${tomOpen?'▾':'▸'}</span> Tomorrow <span style="margin-left:auto;font-weight:600;font-size:.85rem">${tomOpen?'Hide':'Show'}</span></button>`+(tomOpen?tomBody:'');
   const when=new Date().toLocaleDateString(undefined,{weekday:'long', day:'numeric', month:'long'});
-  return `<div class="pagehead"><div class="eyebrow">${escapeHtml(when)}</div><h1>Here's your day</h1></div>${typeof brainCardHtml==='function'?brainCardHtml():''}${nextHtml}${laterHtml}${tomHtml}<div class="desk-bar"><input id="deskBox" placeholder="Tell me anything..." autocomplete="off"><button type="button" class="btn ghost desk-clip" id="deskClip" aria-label="Attach a calendar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 12.5V7a4 4 0 0 1 8 0v9a3 3 0 0 1-6 0V8"/></svg></button><input id="deskFile" type="file" accept=".ics,text/calendar" style="position:absolute;left:-9999px;width:1px;height:1px" aria-label="Calendar file"><button type="button" class="btn desk-mic" id="deskMic" data-voice="desk" data-area="deskBox" data-status="deskStatus" aria-label="Hold and speak">Say</button></div><div id="deskStatus" hidden></div>`;
+  return `<div class="pagehead"><div class="eyebrow">${escapeHtml(when)}</div><h1>Here's your day</h1></div>${reply}${nextHtml}${laterHtml}${tomHtml}<div class="desk-bar"><input id="deskBox" placeholder="Tell me anything..." autocomplete="off"><button type="button" class="btn ghost desk-clip" id="deskClip" aria-label="Attach a calendar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 12.5V7a4 4 0 0 1 8 0v9a3 3 0 0 1-6 0V8"/></svg></button><input id="deskFile" type="file" accept=".ics,text/calendar" style="position:absolute;left:-9999px;width:1px;height:1px" aria-label="Calendar file"><button type="button" class="btn desk-mic" id="deskMic" data-voice="desk" data-area="deskBox" data-status="deskStatus" aria-label="Hold and speak">Say</button></div><div id="deskStatus" hidden></div>`;
 }
 function viewToday(){
   try{ clearExcludedCopies(); }catch(e){}
@@ -14469,9 +15075,20 @@ function calDraftCard(){
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
       <button type="button" class="btn" id="calDraftSave">Save</button>
       <button type="button" class="btn ghost" id="calDraftCancel">Cancel</button>
-      ${d.id ? (d.kind==='exercise' || !calRepeats(d) ? `<button type="button" class="btn ghost" id="calDraftDelete">Delete</button>` : `<button type="button" class="btn ghost" id="calDeleteSeries">Delete the whole series</button>`) : ''}
+      ${d.id ? (calCanSplitDelete(d) ? `<button type="button" class="btn ghost" id="calDeleteOne">Just this one</button><button type="button" class="btn ghost" id="calDeleteFollowing">This and all after it</button>` : `<button type="button" class="btn ghost" id="calDraftDelete">Delete</button>`) : ''}
     </div>
   </div>`;
+}
+function calCanSplitDelete(d){
+  if(!d || d.id==null) return false;
+  if(d.kind==='exercise'){
+    const row=(state.exercisePlan||[]).find(function(r){ return String(r.id)===String(d.id); });
+    if(row && !row.onceDate) return true;
+    return (state.exercisePlan||[]).some(function(r){
+      return String(r.id)!==String(d.id) && namesMatch(r.focus, d.title) && timesMatch(r.start, d.start);
+    });
+  }
+  return typeof calRepeats==='function' && calRepeats(d);
 }
 function eventRepeats(it){
   return repeatKind(it)!=='once';
@@ -14528,16 +15145,16 @@ function openListedEvent(it){
   const date=(state.dayPop&&state.dayPop.date)||state.selectedDay||todayStr();
   const title=String(it.label||'').split('·')[0].trim();
   if(eventRepeats(it)){
-    openCalDraft({id:it.id, kind:it.kind, title:title, date:date, start:it.time||'09:00', end:it.end||'10:00', repeat:'weekly', seriesId:it.seriesId||'', source:it.source||''});
+    openCalDraft({id:it.id, kind:it.kind, title:title, date:date, start:it.time||'09:00', end:shownEnd(it.time, it.end), repeat:'weekly', seriesId:it.seriesId||'', source:it.source||''});
     return;
   }
-  openCalDraft({id:it.id, kind:it.kind, title:title, date:date, start:it.time||'09:00', end:it.end||'10:00', repeat:'once', seriesId:it.seriesId||'', source:it.source||''});
+  openCalDraft({id:it.id, kind:it.kind, title:title, date:date, start:it.time||'09:00', end:shownEnd(it.time, it.end), repeat:'once', seriesId:it.seriesId||'', source:it.source||''});
 }
 function seriesChoice(which){
   const s=state.seriesAsk;
   state.seriesAsk=null;
   if(!s || which==='cancel'){ persistRender(); return; }
-  openCalDraft({id:s.id, kind:s.kind, title:s.title, date:s.date, start:s.start||'09:00', end:s.end||'10:00', repeat: which==='series'?'weekly':'once', seriesId:s.seriesId||'', source:s.source||''});
+  openCalDraft({id:s.id, kind:s.kind, title:s.title, date:s.date, start:s.start||'09:00', end:shownEnd(s.start, s.end), repeat: which==='series'?'weekly':'once', seriesId:s.seriesId||'', source:s.source||''});
 }
 function closeDayPop(){
   state.dayPop=null;
@@ -14597,7 +15214,7 @@ function clashEdit(which){
     : {id:c.newId, kind:c.newKind, title:c.newTitle, start:c.start, end:c.end};
   state.dayPop={date:c.date, mode:'edit'};
   state.selectedDay=c.date;
-  openCalDraft({id:use.id, kind:use.kind, title:use.title, date:c.date, start:use.start||'09:00', end:use.end||'10:00', repeat:use.kind==='class'?'weekly':'once'});
+  openCalDraft({id:use.id, kind:use.kind, title:use.title, date:c.date, start:use.start||'09:00', end:shownEnd(use.start, use.end), repeat:use.kind==='class'?'weekly':'once'});
 }
 function openCalDraft(opts){
   const o = Object.assign({title:'', date: state.selectedDay||todayStr(), start:'09:00', end:'10:00', repeat:'once', room:'', id:'', kind:'', nudge:true}, opts||{});
@@ -14798,6 +15415,29 @@ function relinkScheduleTasks(oldDraft, neu){
 function deleteCalOne(){
   const d=state.calDraft||{};
   const date=d.date||state.selectedDay||todayStr();
+  if(d.kind==='exercise'){
+    const row=(state.exercisePlan||[]).find(function(r){ return String(r.id)===String(d.id); });
+    if(row){
+      if(row.onceDate && String(row.onceDate).slice(0,10)===String(date).slice(0,10)){
+        state.exercisePlan=(state.exercisePlan||[]).filter(function(r){ return String(r.id)!==String(row.id); });
+        noteRemoved('exercisePlan', row.id);
+      } else {
+        if(!Array.isArray(row.exdates)) row.exdates=[];
+        if(row.exdates.indexOf(date)<0) row.exdates.push(date);
+      }
+    }
+    state.tasks=(state.tasks||[]).filter(function(t){ return !(t && String(t.exerciseId)===String(d.id) && String(t.date||'').slice(0,10)===String(date).slice(0,10)); });
+    state.calDraft=null;
+    if(state.dayPop){
+      const left=itemsForDate(date);
+      if(left.length) state.dayPop.mode='list';
+      else state.dayPop=null;
+    }
+    try{ syncExerciseLinks(); }catch(e){}
+    try{ saveState(); }catch(e){}
+    persistRender();
+    return;
+  }
   markCalEdit();
   eraseMatchingEvent(d.title, d.start, {includeClasses:false});
   removeTasksForSchedule({id:d.id, title:d.title, date:date, start:d.start}, 'one');
@@ -14836,6 +15476,32 @@ function deleteCalOne(){
 function deleteCalFollowing(){
   const d=state.calDraft||{};
   const date=d.date||state.selectedDay||todayStr();
+  if(d.kind==='exercise'){
+    const prev=icsAddDays(date,-1);
+    state.exercisePlan=(state.exercisePlan||[]).filter(function(r){
+      if(!r || !namesMatch(r.focus, d.title) || !timesMatch(r.start, d.start)) return true;
+      if(r.onceDate){
+        if(String(r.onceDate).slice(0,10)>=date){ noteRemoved('exercisePlan', r.id); return false; }
+        return true;
+      }
+      r.to=prev;
+      if(r.from && String(r.to)<String(r.from)){ noteRemoved('exercisePlan', r.id); return false; }
+      return true;
+    });
+    state.tasks=(state.tasks||[]).filter(function(t){
+      return !(t && t.exerciseId && namesMatch(t.title, d.title) && timesMatch(t.time, d.start) && String(t.date||'')>=date);
+    });
+    state.calDraft=null;
+    if(state.dayPop){
+      const left=itemsForDate(date);
+      if(left.length) state.dayPop.mode='list';
+      else state.dayPop=null;
+    }
+    try{ syncExerciseLinks(); }catch(e){}
+    try{ saveState(); }catch(e){}
+    persistRender();
+    return;
+  }
   const prev=icsAddDays(date,-1);
   const lab=calTitleKey(d.title);
   const mk=meetingKey(d.title);
@@ -14957,7 +15623,7 @@ function eraseMatchingEvent(title, time, opts){
 function openExerciseOnSchedule(id, date){
   const r=(state.exercisePlan||[]).find(function(x){ return String(x.id)===String(id); });
   if(!r) return;
-  openCalDraft({id:r.id, kind:'exercise', title:r.focus||'Exercise', date:date||state.selectedDay||todayStr(), start:r.start||'09:00', end:r.end||'10:00', repeat:r.onceDate?'once':'weekly', room:r.details||''});
+  openCalDraft({id:r.id, kind:'exercise', title:r.focus||'Exercise', date:date||state.selectedDay||todayStr(), start:r.start||'09:00', end:shownEnd(r.start, r.end), repeat:r.onceDate?'once':'weekly', room:r.details||''});
 }
 function deleteCalDraft(){
   const d = state.calDraft||{};
@@ -15018,7 +15684,7 @@ function viewNudge(){
     if(editing) return (editing.days||[]).indexOf(i)>=0;
     return !!(draft && (draft.days||[]).indexOf(i)>=0);
   };
-  const mathOn=editing ? wa.math!==false : (!draft || draft.math!==false);
+  const mathOn=editing ? wa.math===true : !!(draft && draft.math===true);
   const silent=editing ? wa.alert==='silent' : !!(draft && draft.alert==='silent');
   const form=`
     <div style="font-size:.78rem;color:var(--muted);letter-spacing:.04em;text-transform:uppercase">Current time</div>
@@ -15064,7 +15730,7 @@ function viewNudge(){
     const when=n.onceDate ? prettyDate(n.onceDate) : ((n.days||[]).map(function(i){ return dayNames[i]; }).join(', ')||'No days');
     return `<div style="border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px">
       <div style="font-weight:700">${n.name?escapeHtml(n.name)+' · ':''}${escapeHtml(n.time||'')} · ${escapeHtml(when)}</div>
-      <div style="font-size:.85rem;color:var(--muted);margin:4px 0 8px">${n.alert==='silent'?'Silent notification':'Regular notification'} · ${n.math===false?'No math problem':'Math problem to stop it'}</div>
+      <div style="font-size:.85rem;color:var(--muted);margin:4px 0 8px">${n.alert==='silent'?'Silent notification':'Regular notification'} · ${n.math===true?'Math problem to stop it':'No math problem'}</div>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
         <button class="btn ghost sm" type="button" data-action="nudge-edit" data-id="${escapeHtml(n.id)}">Edit</button>
         <button class="btn ghost sm" type="button" data-action="nudge-del" data-id="${escapeHtml(n.id)}">Delete</button>
@@ -15140,6 +15806,13 @@ function scheduleMatchesHtml(q){
   }).join('');
 }
 
+function shownEnd(start, end){
+  const s=String(start||'').slice(0,5);
+  const e=String(end||'').slice(0,5);
+  if(e && s && e>s) return e;
+  if(s && /^\d{2}:\d{2}$/.test(s)) return addClockMinutes(s, 60);
+  return e||'10:00';
+}
 function calDurText(mins){
   const h=Math.floor(mins/60), m=mins%60;
   if(h && m) return h+'h '+m+'m';
@@ -16187,7 +16860,7 @@ function spokenDate(text){
         if(d.getDay()===want) break;
         d.setDate(d.getDate()+1);
       }
-      if(/\bnext week\b/.test(s)) d.setDate(d.getDate()+7);
+      if(/\bnext\b/.test(s) && toDateStr(d)===toDateStr(base)) d.setDate(d.getDate()+7);
       return toDateStr(d);
     }
   }
@@ -17042,66 +17715,34 @@ function ensureVoiceClicks(){
     const status=document.getElementById(btn.getAttribute('data-status')||'');
     const kind=btn.getAttribute('data-voice')||'';
     if(btn.dataset.talkClick==='1'){
-      if(Date.now() < Number(btn.dataset.armStopAt||0)) return;
       btn.dataset.talkClick='';
-      btn.dataset.justStopped='1';
       btn.style.background='';
-      btn.textContent=btn.getAttribute('data-voice')==='desk'?'Say':'Hold and speak';
+      btn.textContent=kind==='desk'?'Say':'Say';
       window._talkBtn=null;
       fingerDown=false;
       stopHoldTalk(area, status);
       return;
     }
-    if(fingerDown) return;
     if(_talkBusy){
       if(status) status.textContent='Still turning the last recording into text…';
       return;
     }
-    btn.dataset.justStopped='';
-    btn.dataset.downAt=String(Date.now());
     window._talkBtn=btn;
     fingerDown=true;
-    pointerId=e.pointerId;
-    try{ btn.setPointerCapture(e.pointerId); }catch(err){}
+    btn.dataset.talkClick='1';
     btn.style.background='var(--amber)';
-    btn.textContent='Listening…';
-    if(status) status.textContent='Listening… say it, then tap Done speaking.';
+    btn.textContent='Done speaking';
+    if(status) status.textContent='Listening… tap Done speaking when you finish. You do not have to hold the button.';
     startHoldTalk(area, status, kind);
   }, true);
-  function releaseFinger(e){
-    const btn=window._talkBtn;
-    if(!btn || !fingerDown) return;
-    if(onPhone() && e && e.pointerType==='mouse') return;
-    if(e && pointerId && e.pointerId!=null && e.pointerId!==pointerId) return;
-    fingerDown=false;
-    try{ if(e && btn.hasPointerCapture && btn.hasPointerCapture(e.pointerId)) btn.releasePointerCapture(e.pointerId); }catch(err){}
-    if(btn.dataset.justStopped==='1'){ btn.dataset.justStopped=''; return; }
-    if(onPhone()){
-      btn.dataset.talkClick='1';
-      btn.dataset.armStopAt=String(Date.now()+700);
-      btn.textContent='Done speaking';
-      const status=document.getElementById(btn.getAttribute('data-status')||'');
-      if(status && status.textContent.indexOf('Heard:')!==0) status.textContent='Listening… tap Done speaking when you finish.';
-      return;
-    }
-    const held=Date.now()-Number(btn.dataset.downAt||0);
-    const status=document.getElementById(btn.getAttribute('data-status')||'');
-    if(held<450){
-      btn.dataset.talkClick='1';
-      btn.dataset.armStopAt=String(Date.now()+400);
-      btn.textContent='Done speaking';
-      if(status) status.textContent='Listening… click Done speaking when you finish.';
-      return;
-    }
-    btn.dataset.talkClick='';
-    btn.style.background='';
-    btn.textContent=btn.getAttribute('data-voice')==='desk'?'Say':'Hold and speak';
-    const area=document.getElementById(btn.getAttribute('data-area')||'');
-    window._talkBtn=null;
-    stopHoldTalk(area, status);
-  }
-  document.addEventListener('pointerup', releaseFinger, true);
-  document.addEventListener('pointercancel', releaseFinger, true);
+  document.addEventListener('pointerup', function(e){
+    const btn=e.target && e.target.closest && e.target.closest('[data-voice]');
+    if(btn){ try{ e.preventDefault(); }catch(err){} }
+  }, true);
+  document.addEventListener('pointercancel', function(e){
+    const btn=e.target && e.target.closest && e.target.closest('[data-voice]');
+    if(btn){ try{ e.preventDefault(); }catch(err){} }
+  }, true);
   document.addEventListener('contextmenu', function(e){
     const btn=e.target && e.target.closest && e.target.closest('[data-voice]');
     if(btn){ try{ e.preventDefault(); }catch(err){} }
@@ -20025,6 +20666,25 @@ function viewSettings(){
       <button class="btn sm" id="startTourBtn" type="button">Take a tour</button>
       <button class="btn ghost sm" id="gotoHelpBtn" type="button">Help &amp; FAQ</button>
     </p>
+    <details class="setgroup" id="settingsOlder">
+      <summary>Older screens</summary>
+      <div class="setgroup-body">
+        <p style="font-size:.88rem;line-height:1.45;margin:0 0 10px">The home files these for you. Open a page only when you need the old screen.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:8px">
+          <button type="button" class="btn ghost sm" data-nav="tasks">Tasks</button>
+          <button type="button" class="btn ghost sm" data-nav="challenges">Challenges</button>
+          <button type="button" class="btn ghost sm" data-nav="journal">Jot it</button>
+          <button type="button" class="btn ghost sm" data-nav="plan">Plan</button>
+          <button type="button" class="btn ghost sm" data-nav="techniques">Techniques</button>
+          <button type="button" class="btn ghost sm" data-nav="studytools">Study tools</button>
+          <button type="button" class="btn ghost sm" data-nav="nudge">Nudge</button>
+          <button type="button" class="btn ghost sm" data-nav="calendar">Calendar</button>
+          <button type="button" class="btn ghost sm" data-nav="habits">Habits</button>
+          <button type="button" class="btn ghost sm" data-nav="projects">Projects</button>
+          <button type="button" class="btn ghost sm" data-nav="money">Money</button>
+        </div>
+      </div>
+    </details>
     <details class="setgroup" id="settingsSupport">
       <summary>Get support</summary>
       <div class="setgroup-body">
@@ -20734,7 +21394,7 @@ function wireView(){
       if(kind==='external'){
         const ev=(state.externalBusy||[]).find(function(x){ return String(x.id)===String(rawId); });
         if(!ev) return;
-        openCalDraft({id:ev.id, kind:'external', title:ev.title||'', date:date, start:ev.start||'09:00', end:ev.end||'10:00', repeat:'once'});
+        openCalDraft({id:ev.id, kind:'external', title:ev.title||'', date:date, start:ev.start||'09:00', end:shownEnd(ev.start, ev.end), repeat:'once'});
         return;
       }
       const b=(state.studyBlocks||[]).find(function(x){ return String(x.id)===String(rawId); });
@@ -21849,27 +22509,105 @@ function wireView(){
         const act=btn.getAttribute('data-desk');
         const flow=state.deskFlow||{};
         const task=deskTask(flow.taskId);
+        if(act==='back'){
+          state.deskPast=state.deskPast||[];
+          state.deskFuture=state.deskFuture||[];
+          if(!state.deskPast.length){ state.deskFlow=null; state.deskReply=''; deskSave(); return; }
+          state.deskFuture.push(JSON.parse(JSON.stringify(flow)));
+          state.deskFlow=state.deskPast.pop();
+          deskSave();
+          return;
+        }
+        if(act==='fwd'){
+          state.deskPast=state.deskPast||[];
+          state.deskFuture=state.deskFuture||[];
+          if(!state.deskFuture.length) return;
+          state.deskPast.push(JSON.parse(JSON.stringify(flow)));
+          state.deskFlow=state.deskFuture.pop();
+          deskSave();
+          return;
+        }
+        if(act!=='drop' && act!=='confirm-no' && state.deskFlow){
+          state.deskPast=state.deskPast||[];
+          try{ state.deskPast.push(JSON.parse(JSON.stringify(state.deskFlow))); }catch(e){}
+          if(state.deskPast.length>20) state.deskPast.shift();
+          state.deskFuture=[];
+        }
         if(act==='save-sessions') deskSaveSessions();
         else if(act==='confirm-no'){ state.deskFlow=null; state.deskReply=''; deskSave(); }
+        else if(act==='delete-one'){
+          const groups=deskSeriesGroups(flow.hits||[]).slice(0,6);
+          const g=groups[Number(btn.getAttribute('data-i'))];
+          if(g) deskApplyDelete(deskExpandGroups([g]));
+          state.deskFlow=null;
+          state.deskReply='';
+          deskSave();
+        }
         else if(act==='confirm-yes-delete'){ deskApplyDelete(deskExpandGroups(deskSeriesGroups(flow.hits||[]))); state.view='calendar'; state.deskFlow=null; state.deskReply=''; deskSave(); }
+        else if(act==='confirm-yes-time'){ deskApplyTime(deskExpandGroups(deskSeriesGroups(flow.hits||[])), flow.change||{}); state.deskFlow=null; state.deskReply=''; deskSave(); }
         else if(act==='confirm-yes-move'){ deskApplyMove(deskExpandGroups(deskSeriesGroups(flow.hits||[])), flow.toDay); state.view='calendar'; state.deskFlow=null; state.deskReply=''; deskSave(); }
+        else if(act==='change-new'){ deskFileNew(flow.text||''); }
+        else if(act==='pick-hit'){
+          const groups=deskSeriesGroups(flow.hits||[]).slice(0,6);
+          const g=groups[Number(btn.getAttribute('data-i'))];
+          const chosen=g?deskExpandGroups([g]):[];
+          const when=flow.change||null;
+          const move=flow.move||null;
+          if(when && when.toH!=null){ deskApplyTime(chosen, when); state.deskFlow=null; state.deskReply=''; deskSave(); }
+          else if(move && move.to!=null){ deskApplyMove(chosen, move.to); state.view='calendar'; state.deskFlow=null; state.deskReply=''; deskSave(); }
+          else { state.deskFlow={kind:'change-clock', text:flow.text||'', hits:chosen, title:g?g.title:''}; deskSave(); }
+        }
+        else if(act==='project-yes'){
+          state.deskFlow={kind:'when', text:flow.text||'', place:'project', clocks:[], date:flow.date||spokenDate(flow.text||'')||''};
+          deskAdvanceWhen();
+        }
+        else if(act==='project-no'){
+          state.deskFlow={kind:'sort', text:flow.text||''};
+          deskSave();
+        }
+        else if(act==='open-found'){
+          state.view=btn.getAttribute('data-val')||'projects';
+          state.deskFlow=null;
+          deskSave();
+        }
+        else if(act==='place-yes'){
+          state.deskFlow={kind:'when', text:flow.text||'', place:flow.place||'task', clocks:deskPullClocks(flow.text||''), date:flow.date||spokenDate(flow.text||'')||'', time:flow.time||'', amount:flow.amount||0, moneyType:flow.moneyType||''};
+          deskAdvanceWhen();
+        }
+        else if(act==='place-list'){
+          state.deskFlow={kind:'sort', text:flow.text||''};
+          deskSave();
+        }
+        else if(act==='money-amt'){
+          const el=document.getElementById('deskMoneyAmt');
+          const n=Number(el&&el.value);
+          if(!n) return;
+          state.deskFlow=Object.assign({}, flow, {amount:n});
+          deskAdvanceWhen();
+        }
+        else if(act==='money-type'){
+          state.deskFlow=Object.assign({}, flow, {moneyType:btn.getAttribute('data-val')||'expense'});
+          deskAdvanceWhen();
+        }
+        else if(act==='use-tool'){
+          const tool=btn.getAttribute('data-val')||'';
+          const ch=flow.challenge||'';
+          state.deskFlow=null;
+          try{ applyChallengeTool(tool, ch); }catch(e){ state.view='challenges'; }
+          deskSave();
+        }
+        else if(act==='math-yes' || act==='math-no'){
+          state.deskFlow=Object.assign({}, flow, {mathAsked:true, mathYes:act==='math-yes'});
+          deskAdvanceWhen();
+        }
         else if(act==='keep'){
           const el=document.getElementById('deskReview');
           const text=String((el&&el.value)||flow.text||'').replace(/\s+/g,' ').trim();
           if(!text){ state.deskFlow=null; state.deskReply=''; deskSave(); return; }
-          if(deskIsExercise(text)){
-            state.deskFlow={kind:'when', text:text, place:'exercise', clocks:deskPullClocks(text), date:spokenDate(text)||'', repeat:deskExerciseRepeat(text)};
-            state.deskSaid='';
-            state.deskReply='';
-            deskAdvanceWhen();
-            return;
-          }
-          state.deskFlow={kind:'sort', text:text};
-          state.deskSaid='';
-          state.deskReply='';
-          deskSave();
+          if(deskOfferChange(text)) return;
+          deskFileNew(text);
         }
-        else if(act==='drop'){ state.deskFlow=null; state.deskSaid=''; state.deskReply=''; deskSave(); }
+        else if(act==='drop'){ state.deskFlow=null; state.deskSaid=''; state.deskReply=''; state.deskPast=[]; state.deskFuture=[]; deskSave(); }
         else if(act==='sort-as'){
           state.deskFlow={kind:'when', text:flow.text||'', place:btn.getAttribute('data-val')||'task', clocks:deskPullClocks(flow.text||''), date:spokenDate(flow.text||'')||''};
           deskAdvanceWhen();
@@ -21884,6 +22622,10 @@ function wireView(){
         }
         else if(act==='ampm'){
           state.deskFlow=Object.assign({}, flow, {ampm:btn.getAttribute('data-val')||'afternoon'});
+          deskAdvanceWhen();
+        }
+        else if(act==='remind-early'){
+          state.deskFlow=Object.assign({}, flow, {remindAsked:true, remindLead:Number(btn.getAttribute('data-val'))||0});
           deskAdvanceWhen();
         }
         else if(act==='which-day'){
@@ -21907,6 +22649,14 @@ function wireView(){
           const el=document.getElementById('deskWhenTime');
           const time=el&&el.value?el.value:'';
           if(!time) return;
+          if(flow.kind==='change-clock'){
+            const bits=time.split(':');
+            deskApplyTime(flow.hits||[], {toH:Number(bits[0]), toM:Number(bits[1]||0), toAp:'', toDate:spokenDate(flow.text||'')||''});
+            state.deskFlow=null;
+            state.deskReply='';
+            deskSave();
+            return;
+          }
           state.deskFlow=Object.assign({}, flow, {time:time, noTime:false});
           deskAdvanceWhen();
         }
@@ -22066,6 +22816,20 @@ function wireView(){
     document.querySelectorAll('[data-dose]').forEach(function(btn){
       btn.addEventListener('click', function(){ doseAct(btn); });
     });
+    document.querySelectorAll('button').forEach(function(b){
+      if(b.getAttribute('aria-label')) return;
+      const t=(b.innerText||b.textContent||'').replace(/\s+/g,' ').trim();
+      if(t) b.setAttribute('aria-label', t.slice(0,80));
+    });
+    document.querySelectorAll('label').forEach(function(lab){
+      if(lab.getAttribute('for') || lab.querySelector('input,select,textarea')) return;
+      const next=lab.nextElementSibling;
+      if(!next || !/^(INPUT|SELECT|TEXTAREA)$/.test(next.tagName)) return;
+      if(!next.id) next.id='fld'+Math.random().toString(36).slice(2,8);
+      lab.setAttribute('for', next.id);
+    });
+    const todayBtn=document.getElementById('deskTodayBtn');
+    if(todayBtn) todayBtn.addEventListener('click', ()=>{ state.deskTodayOpen=state.deskTodayOpen===false; persistRender(); });
     const sn=document.getElementById('sneakTomBtn');
     if(sn) sn.addEventListener('click', ()=>{ state.sneakTomorrow=!state.sneakTomorrow; persistRender(); });
 
@@ -22335,7 +23099,7 @@ function wireView(){
       } else if(kind==='external'){
         const ev=(state.externalBusy||[]).find(x=>String(x.id)===String(id));
         if(!ev) return;
-        openCalDraft({id:ev.id, kind:'external', title:ev.title||'', date:ev.date, start:ev.start||'09:00', end:ev.end||'10:00', repeat:'once'});
+        openCalDraft({id:ev.id, kind:'external', title:ev.title||'', date:ev.date, start:ev.start||'09:00', end:shownEnd(ev.start, ev.end), repeat:'once'});
       } else {
         const b=(state.studyBlocks||[]).find(x=>String(x.id)===String(id));
         if(!b) return;
@@ -23945,6 +24709,9 @@ if (typeof isNativeApp === 'function' && isNativeApp()) {
     if(!state.customReminders) state.customReminders=[];
     if(!state.stats) state.stats={treesGrown:0, tasksCompletedTotal:0, streakDays:0, lastActiveDate:''};
     state.view='today';
+    state.navMore=false;
+    state.deskTodayOpen=false;
+    state.sneakTomorrow=false;
     if(!Array.isArray(state.habits)) state.habits=[];
     state.habits.forEach(h=>{ if(!h.type) h.type='check'; });
     if(!state.habits.some(h=>/screen time/i.test(h.name))){
