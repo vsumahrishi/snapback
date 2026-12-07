@@ -129,6 +129,8 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--pine);outline-of
 .mind-branch{flex:0 1 150px;background:var(--grey-soft);border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:.8rem;line-height:1.35;color:var(--ink)}
 body.desk-on .main{padding-bottom:120px;background:var(--bg)}
 .desk-bar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;gap:8px;align-items:center;padding:10px 14px calc(12px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line)}
+#deskStatus{position:fixed;left:12px;right:12px;bottom:78px;z-index:61;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:.95rem;box-shadow:0 6px 16px rgba(30,36,34,.08)}
+#deskStatus:empty, #deskStatus[hidden]{display:none}
 .desk-bar input{border-radius:999px;padding:12px 16px}
 .desk-clip{width:46px;height:46px;min-width:46px;border-radius:50%;padding:0;display:flex;align-items:center;justify-content:center}
 .desk-clip svg{width:20px;height:20px;display:block}
@@ -5211,6 +5213,10 @@ function openHabitFromNotif(extra){
     try{ saveState(); }catch(e){}
     return;
   }
+  if(extra.date && String(extra.date).slice(0,10) < todayStr()){
+    dismissNativeHabit(key);
+    return;
+  }
   if(alreadyAsked(key)) { dismissNativeHabit(key); return; }
   if(extra.log && habitAnswered(extra.log, extra.date, extra.hid)) { dismissNativeHabit(key); return; }
   if(state.habitAsk && key && state.habitAsk.key===key) return;
@@ -6490,6 +6496,17 @@ function practicePopupHtml(){
   if(!inner) return '';
   return `<div class="overlay" id="practiceOverlay" role="dialog" aria-modal="true" aria-label="Today's practice"><div class="quotecard" style="max-width:440px;text-align:left;max-height:86vh;overflow:auto">${inner}</div></div>`;
 }
+function deskUnstick(){
+  const flow=state.deskFlow;
+  const k=flow && flow.kind;
+  if(k==='saved' || k==='lesson-done' || k==='found' || k==='model-ask' || k==='cal-file' || k==='cal-wait'){
+    state.deskFlow=null;
+    state.deskReply='';
+  }
+  if(state.deskReply && state.deskReplyOn!==todayStr()) state.deskReply='';
+  const ask=state.habitAsk;
+  if(ask && ask.date && String(ask.date).slice(0,10)<todayStr()) state.habitAsk=null;
+}
 function renderModal(){
   setTimeout(function(){ try{ maybeFabRun(); }catch(e){} }, 0);
   const root=document.getElementById('modalRoot');
@@ -6508,7 +6525,8 @@ function renderModal(){
   }
   state.calTwins=[];
   state.seriesAsk=null;
-  if(state.deskFlow && state.view==='today'){
+  try{ deskUnstick(); }catch(e){}
+  if(state.deskFlow && state.view==='today' && !state.habitAsk){
     const deskHtml=deskWithNav(deskFlowHtml());
     if(deskHtml){
       root.innerHTML=`<div class="overlay"><div class="quotecard" style="max-width:440px;text-align:left;max-height:86vh;overflow:auto">${deskHtml}</div></div>`;
@@ -7916,7 +7934,8 @@ function syncSkipKeys(){
     spotlightOnlyPlanWeek:1, spotlightPin:1, spotlightSize:1,
     techHide:1, sneakTomorrow:1, shareShowDetails:1, icsUndo:1, deleteSeriesPrompt:1, scheduleNotice:1,
     returnChallengeId:1, challengeId:1, pendingEis:1, pendingStrategyTaskId:1, plateTaskId:1, techniqueTaskId:1,
-    startTaskId:1, startToolOpen:1, startToolTaskId:1, backburner:1, statsRangeStart:1, statsRangeEnd:1
+    startTaskId:1, startToolOpen:1, startToolTaskId:1, backburner:1, statsRangeStart:1, statsRangeEnd:1,
+    deskFlow:1, deskReply:1, deskReplyOn:1, deskSaid:1, deskPast:1, deskFuture:1
   };
 }
 function cloudSyncKeys(){
@@ -12211,8 +12230,9 @@ function deskCommitHeard(){
     else state.deskReply='Saved.';
   }
   const savedText=state.deskReply||'Saved.';
-  state.deskFlow={kind:'saved', text:savedText};
-  state.deskReply='';
+  state.deskFlow=null;
+  state.deskReply=savedText;
+  state.deskReplyOn=todayStr();
   state.view='today';
   deskSave();
 }
@@ -16715,7 +16735,7 @@ function armNativeHeard(area, statusEl){
       if(Number(err)===9){
         _talkWaitFinal = false;
         if(_talkFinishTimer){ clearTimeout(_talkFinishTimer); _talkFinishTimer = null; }
-        if(_talkStatus) _talkStatus.textContent = 'Allow the microphone for SnapBack, then hold the button again.';
+        if(_talkStatus) showTalkStatus(_talkStatus, 'Allow the microphone for SnapBack, then tap Say again.');
         return;
       }
       if(_talkPartial || _talkTranscript){
@@ -16730,7 +16750,7 @@ function armNativeHeard(area, statusEl){
     }
     if(text) noteHeard(text, !!fin);
     const shown = ((_talkTranscript||'')+' '+(_talkPartial||'')).replace(/\s+/g,' ').trim();
-    if(_talkStatus && shown) _talkStatus.textContent = 'Heard: '+shown;
+    if(_talkStatus && shown) showTalkStatus(_talkStatus, 'Heard: '+shown);
     if(_talkArea && shown && _talkHeld) _talkArea.value = shown;
     if(fin && _talkHeld){
       keepListening();
@@ -17538,6 +17558,12 @@ function transcribeBlob(blob, statusEl){
     new Promise(function(_, reject){ setTimeout(function(){ reject(new Error('slow')); }, 90000); })
   ]);
 }
+function showTalkStatus(el, text){
+  if(!el) return;
+  el.hidden=false;
+  el.style.display='block';
+  el.textContent=text||'';
+}
 function startWebSpeech(area, statusEl, WebRec){
   releaseMic();
   _talkArea = area;
@@ -17556,18 +17582,28 @@ function startWebSpeech(area, statusEl, WebRec){
     }
     if(finText) noteHeard(finText, true);
     if(part) noteHeard(part, false);
-    const shown = _talkTranscript || _talkPartial;
-    if(statusEl && shown) statusEl.textContent = 'Heard: ' + shown;
+    const shown = ((_talkTranscript||'')+' '+(_talkPartial||'')).replace(/\s+/g,' ').trim();
+    if(shown){
+      showTalkStatus(statusEl, 'Heard: ' + shown);
+      if(area && _talkHeld) area.value = shown;
+    }
   };
   rec.onerror = function(ev){
     const code = ev && ev.error;
     if(code==='not-allowed' || code==='service-not-allowed'){
       _talkFatal = true;
       _talkWaitFinal = false;
-      if(statusEl) statusEl.textContent = 'Allow the microphone for this site, then click Hold and speak again.';
+      showTalkStatus(statusEl, 'Allow the microphone for SnapBack, then tap Say again.');
     }
   };
   rec.onend = function(){
+    if(_talkHeld && !_talkWaitFinal && !_talkFatal){
+      setTimeout(function(){
+        if(!_talkHeld || _talkWaitFinal || _talkFatal || _talkRec!==rec) return;
+        try{ rec.start(); }catch(e){}
+      }, 300);
+      return;
+    }
     if(!_talkWaitFinal) return;
     _talkWaitFinal = false;
     if(_talkFinishTimer){ clearTimeout(_talkFinishTimer); _talkFinishTimer = null; }
@@ -17578,11 +17614,11 @@ function startWebSpeech(area, statusEl, WebRec){
   catch(e){
     _talkRec = null;
     startBrowserMic(statusEl).catch(function(){
-      if(statusEl) statusEl.textContent = 'Allow the microphone for this site, then click Hold and speak again.';
+      showTalkStatus(statusEl, 'Allow the microphone for SnapBack, then tap Say again.');
     });
     return;
   }
-  if(statusEl) statusEl.textContent = 'Listening… speak now. Click Done speaking when you finish.';
+  showTalkStatus(statusEl, 'Listening… say it, then tap Done speaking.');
 }
 function startHoldTalk(area, statusEl, kind){
   if(_talkBusy){
@@ -17600,17 +17636,19 @@ function startHoldTalk(area, statusEl, kind){
   if(native){
     ensureNativeHeard();
     armNativeHeard(area, statusEl);
-    if(statusEl) statusEl.textContent = 'Listening… speak, then click Done speaking';
+    if(statusEl) showTalkStatus(statusEl, 'Listening… say it, then tap Done speaking.');
     window.Capacitor.Plugins.NudgeAlarm.startListen().catch(function(e){
       const msg = (e && (e.message || e.errorMessage)) || '';
+      const WebRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if(WebRec){ startWebSpeech(area, statusEl, WebRec); return; }
       if(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && typeof MediaRecorder!=='undefined'){
         _talkBrowserFallback = true;
         startBrowserMic(statusEl).catch(function(){
-          if(statusEl) statusEl.textContent = msg || 'Allow the microphone, then click Hold and speak again.';
+          showTalkStatus(statusEl, msg || 'Allow the microphone, then tap Say again.');
         });
         return;
       }
-      if(statusEl) statusEl.textContent = msg || 'Allow the microphone, then click Hold and speak again.';
+      showTalkStatus(statusEl, msg || 'Allow the microphone, then tap Say again.');
     });
     return;
   }
@@ -17709,6 +17747,9 @@ function ensureVoiceClicks(){
     if(!btn) return;
     if(onPhone() && e.pointerType==='mouse') return;
     if(e.pointerType==='mouse' && e.button!==0) return;
+    const now=Date.now();
+    if(now - (window._voiceTapAt||0) < 700) return;
+    window._voiceTapAt=now;
     try{ e.preventDefault(); }catch(err){}
     try{ e.stopPropagation(); }catch(err){}
     const area=document.getElementById(btn.getAttribute('data-area')||'');
@@ -17717,7 +17758,7 @@ function ensureVoiceClicks(){
     if(btn.dataset.talkClick==='1'){
       btn.dataset.talkClick='';
       btn.style.background='';
-      btn.textContent=kind==='desk'?'Say':'Say';
+      btn.textContent=kind==='desk'?'Say':'Hold and speak';
       window._talkBtn=null;
       fingerDown=false;
       stopHoldTalk(area, status);
@@ -17732,7 +17773,7 @@ function ensureVoiceClicks(){
     btn.dataset.talkClick='1';
     btn.style.background='var(--amber)';
     btn.textContent='Done speaking';
-    if(status) status.textContent='Listening… tap Done speaking when you finish. You do not have to hold the button.';
+    if(status) showTalkStatus(status, 'Listening… tap Done speaking when you finish.');
     startHoldTalk(area, status, kind);
   }, true);
   document.addEventListener('pointerup', function(e){
@@ -22534,7 +22575,7 @@ function wireView(){
           state.deskFuture=[];
         }
         if(act==='save-sessions') deskSaveSessions();
-        else if(act==='confirm-no'){ state.deskFlow=null; state.deskReply=''; deskSave(); }
+        else if(act==='confirm-no'){ state.deskFlow=null; state.deskReply=''; state.deskReplyOn=''; deskSave(); return; }
         else if(act==='delete-one'){
           const groups=deskSeriesGroups(flow.hits||[]).slice(0,6);
           const g=groups[Number(btn.getAttribute('data-i'))];
@@ -24712,6 +24753,7 @@ if (typeof isNativeApp === 'function' && isNativeApp()) {
     state.navMore=false;
     state.deskTodayOpen=false;
     state.sneakTomorrow=false;
+    try{ deskUnstick(); }catch(e){}
     if(!Array.isArray(state.habits)) state.habits=[];
     state.habits.forEach(h=>{ if(!h.type) h.type='check'; });
     if(!state.habits.some(h=>/screen time/i.test(h.name))){
